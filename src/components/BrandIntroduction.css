@@ -1,0 +1,123 @@
+.brand {
+  background: var(--ivory);
+}
+
+.brand__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(40px, 8vw, 110px);
+  align-items: center;
+}
+
+.brand__media {
+  position: relative;
+  grid-column: 1 / 7;
+  display: grid;
+}
+
+.brand__figure {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.brand__figure img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.brand__figure--overlay {
+  position: absolute;
+  inset-inline-start: 38%;
+  inset-block-start: 18%;
+  inline-size: 52%;
+  aspect-ratio: 4 / 4.6;
+  box-shadow: 0 40px 80px rgba(31, 26, 19, 0.16);
+  border: 10px solid var(--ivory);
+}
+
+.brand__caption {
+  position: absolute;
+  inset-inline-start: -10%;
+  inset-block-end: 16%;
+  padding: 0.8rem 1.2rem;
+  background: var(--charcoal);
+  color: var(--ivory);
+  box-shadow: 0 24px 50px rgba(20, 18, 15, 0.28);
+}
+
+.brand__caption .latin {
+  font-size: 0.5rem;
+  color: var(--beige);
+}
+
+.brand__content {
+  grid-column: 8 / -1;
+}
+
+.brand__content h2 {
+  margin-block-start: 1.1rem;
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.28;
+}
+
+.brand__content h2 em {
+  font-style: normal;
+  color: var(--gold-deep);
+}
+
+.brand__lead {
+  margin-block-start: 1.4rem;
+  font-size: clamp(1rem, 1.4vw, 1.16rem);
+  font-weight: 500;
+  line-height: 2;
+  color: var(--charcoal);
+}
+
+.brand__text {
+  margin-block-start: 1.1rem;
+  color: var(--muted);
+  line-height: 2;
+  font-size: clamp(0.94rem, 1.1vw, 0.98rem);
+}
+
+.brand__actions {
+  margin-block-start: clamp(24px, 3vw, 34px);
+}
+
+@media (max-width: 1080px) {
+  .brand__grid {
+    gap: clamp(32px, 8vw, 64px);
+  }
+
+  .brand__media {
+    grid-column: 1 / 13;
+  }
+
+  .brand__content {
+    grid-column: 1 / 13;
+  }
+
+  .brand__figure--overlay {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+
+  .brand__caption {
+    inset-inline-start: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand__figure--overlay {
+    inline-size: 60%;
+    inset-block-start: 22%;
+    border-width: 6px;
+  }
+
+  .brand__caption {
+    padding: 0.7rem 0.9rem;
+  }
+}

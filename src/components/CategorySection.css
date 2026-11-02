@@ -1,0 +1,104 @@
+.categories__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.category-card {
+  position: relative;
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  min-block-size: clamp(300px, 26vw, 380px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.category-card__media {
+  position: absolute;
+  inset: 0;
+}
+
+.category-card__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 1.4s var(--ease);
+}
+
+.category-card:hover .category-card__media img {
+  transform: scale(1.06);
+}
+
+.category-card__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(21, 19, 16, 0.8) 0%, rgba(21, 19, 16, 0.38) 44%, transparent 72%),
+    linear-gradient(to left, rgba(21, 19, 16, 0.28), transparent 40%);
+  transition: opacity 0.5s var(--ease);
+}
+
+.category-card:hover .category-card__veil {
+  opacity: 0.88;
+}
+
+.category-card__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-start: auto;
+  padding: clamp(18px, 2vw, 26px);
+  color: var(--ivory);
+}
+
+.category-card__latin {
+  display: inline-block;
+  margin-block-end: 0.7rem;
+  font-size: 0.54rem;
+  color: var(--beige);
+  opacity: 0.8;
+}
+
+.category-card__name {
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  font-weight: 500;
+}
+
+.category-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: none;
+  font-size: 0.82rem;
+  color: var(--beige);
+  transition: color 0.3s var(--ease);
+}
+
+.category-card:hover .category-card__cta {
+  color: var(--ivory);
+}
+
+.category-card__cta svg {
+  transition: transform 0.35s var(--ease);
+}
+
+.category-card:hover .category-card__cta svg {
+  transform: translateX(-4px);
+}
+
+@media (max-width: 1080px) {
+  .category-card {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 640px) {
+  .category-card {
+    grid-column: span 12;
+    min-block-size: 280px;
+  }
+}

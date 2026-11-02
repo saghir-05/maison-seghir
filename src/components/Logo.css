@@ -1,0 +1,88 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--ivory);
+  line-height: 1;
+  flex: none;
+}
+
+.logo--dark {
+  color: var(--charcoal);
+}
+
+.logo__latin {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.34rem;
+}
+
+.logo__name {
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  text-transform: uppercase;
+  padding-inline-start: 0.12em;
+}
+
+.logo__sub {
+  font-family: var(--font-latin);
+  font-size: 0.48rem;
+  font-weight: 500;
+  letter-spacing: 0.52em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding-inline-start: 0.16em;
+}
+
+.logo--dark .logo__sub {
+  color: var(--gold-deep);
+}
+
+.logo__rule {
+  inline-size: 1px;
+  block-size: 26px;
+  background: currentColor;
+  opacity: 0.34;
+}
+
+.logo__ar {
+  font-family: var(--font-ar);
+  font-size: 0.92rem;
+  font-weight: 500;
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
+.logo__img {
+  display: block;
+  block-size: clamp(32px, 3.2vw, 42px);
+  inline-size: auto;
+}
+
+@media (max-width: 480px) {
+  .logo {
+    gap: 0.6rem;
+  }
+
+  .logo__name {
+    font-size: 1.18rem;
+  }
+
+  .logo__sub {
+    font-size: 0.42rem;
+    letter-spacing: 0.42em;
+  }
+
+  .logo__rule {
+    block-size: 22px;
+  }
+
+  .logo__ar {
+    display: none;
+  }
+}

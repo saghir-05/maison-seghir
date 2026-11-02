@@ -1,0 +1,93 @@
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, Search, X } from "lucide-react";
+import Modal from "./Modal";
+import { categories } from "../data/categories";
+import "./Dialogs.css";
+
+export default function SearchDialog({ open, onClose }) {
+  const [query, setQuery] = useState("");
+  const [searched, setSearched] = useState(false);
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (open) inputRef.current?.focus();
+  }, [open]);
+
+  const close = () => {
+    onClose();
+    setSearched(false);
+    setQuery("");
+  };
+
+  return (
+    <Modal open={open} onClose={close} className="search-dialog" labelledBy="search-title" closeOnBackdrop>
+      <div className="search-dialog__inner">
+        <div className="search-dialog__head">
+          <div>
+            <p className="eyebrow">بحث</p>
+            <h2 id="search-title">ابحثوا في المجموعة</h2>
+          </div>
+          <button type="button" className="dialog__close" onClick={close} aria-label="إغلاق البحث">
+            <X size={19} strokeWidth={1.5} aria-hidden="true" />
+          </button>
+        </div>
+
+        <form
+          className="search-dialog__form"
+          role="search"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (!query.trim()) return;
+            setSearched(true);
+          }}
+        >
+          <Search size={21} strokeWidth={1.4} aria-hidden="true" className="search-dialog__icon" />
+          <label htmlFor="site-search" className="sr-only">
+            ابحثوا عن منتج أو مجموعة
+          </label>
+          <input
+            id="site-search"
+            ref={inputRef}
+            type="search"
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setSearched(false);
+            }}
+            placeholder="اسم قطعة، مجموعة، أو لمسة للمنزل…"
+            autoComplete="off"
+          />
+          <button type="submit" className="search-dialog__submit">
+            ابحثوا
+            <ArrowLeft size={15} strokeWidth={1.8} aria-hidden="true" />
+          </button>
+        </form>
+
+        {searched ? (
+          <p className="search-dialog__status" role="status">
+            البحث سيتصل بكتالوج المنتجات في المرحلة التالية من المشروع. يمكنكم في الأثناء تصفح
+            المجموعات.
+          </p>
+        ) : (
+          <p className="search-dialog__hint">
+            البحث في هذه النسخة تجريبي، وسيُربط بكتالوج المنتجات الرسمي لاحقاً.
+          </p>
+        )}
+
+        <div className="search-dialog__collections">
+          <p className="search-dialog__label">تصفحوا حسب المجموعة</p>
+          <ul className="search-dialog__chips">
+            {categories.map((category) => (
+              <li key={category.id}>
+                <a className="search-dialog__chip" href="#categories" onClick={close}>
+                  {category.name}
+                  <ArrowLeft size={13} strokeWidth={1.7} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Modal>
+  );
+}
