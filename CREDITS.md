@@ -1,6 +1,6 @@
 # Credits & Licences
 
-This prototype uses temporary, openly licensed media. Replace it with the store's own approved assets before launch.
+This concept project belongs to the fictional brand **Maison Seghir** (ميزون صغير). It uses temporary, openly licensed media. Replace it with approved assets before any real launch.
 
 ---
 
@@ -9,8 +9,8 @@ This prototype uses temporary, openly licensed media. Replace it with the store'
 All placeholder photographs were downloaded from **Unsplash** through the Unsplash image CDN and converted to WebP locally.
 
 - **Licence:** [Unsplash License](https://unsplash.com/license) — free for commercial and non-commercial use, no attribution required. Photos may not be sold unmodified, and a competing stock service may not be built from them.
-- **Status:** placeholder imagery, not photographs of Darna Concept's real products or store.
-- **Attribution note:** photographer names were not captured in the download manifest. Attribution is not required by the licence; if the brand wants formal credit, open the source URL and record the photographer shown there.
+- **Status:** placeholder imagery. These are not photographs of Maison Seghir products, and the brand is fictional — no real store, catalogue or collection is depicted.
+- **Attribution note:** photographer names were not captured in the download manifest. Attribution is not required by the licence; if formal credit is wanted, open the source URL and record the photographer shown there.
 
 ### Page assets
 
@@ -90,8 +90,13 @@ WhatsApp, Instagram and Facebook are trademarks of their respective owners. Thei
 
 ---
 
-## 5. Official brand assets
+## 5. Brand assets and fictional-brand disclosure
 
-No official Darna Concept logo, photography, product catalogue or contact information was supplied. The current wordmark is a **typographic placeholder**, not a new logo. The slogan «للبيت روح، وللجمال حكاية.» is used as supplied in the brief.
+**Maison Seghir** (ميزون صغير) is a fictional portfolio brand created for this concept. It is not a real store, and it is unrelated to any earlier client or declined brand.
 
-Replace the placeholder media and contact details with owner-approved assets before publishing. See the **“Editing the content”** and **“Hero video”** sections of `README.md`.
+- No official logo, photography, product catalogue, prices or contact information exist.
+- The current wordmark is a **typographic placeholder**, not a final logo.
+- The slogan « بيتٌ صغير، حكايةٌ كبيرة. » is concept copy written for this project.
+- All names, category labels and product descriptions are translated demo content.
+
+Replace the placeholder media and contact details with approved assets before publishing. See the **“Editing the content”** and **“Hero video”** sections of `README.md`.

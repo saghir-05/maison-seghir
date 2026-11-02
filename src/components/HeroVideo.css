@@ -66,6 +66,24 @@
     );
 }
 
+html[dir="ltr"] .hero__veil {
+  background:
+    linear-gradient(
+      to right,
+      rgba(23, 21, 17, 0.78) 0%,
+      rgba(23, 21, 17, 0.42) 38%,
+      rgba(23, 21, 17, 0.12) 68%,
+      rgba(23, 21, 17, 0.3) 100%
+    ),
+    linear-gradient(
+      to top,
+      rgba(23, 21, 17, 0.82) 0%,
+      rgba(23, 21, 17, 0.22) 42%,
+      rgba(23, 21, 17, 0.04) 66%,
+      rgba(23, 21, 17, 0.5) 100%
+    );
+}
+
 .hero__grain {
   position: absolute;
   inset: 0;
@@ -135,6 +153,13 @@
   letter-spacing: 0;
   color: var(--ivory);
   text-shadow: 0 2px 40px rgba(18, 16, 13, 0.25);
+}
+
+:is(html[lang="fr"], html[lang="en"], html[lang="es"]) .hero__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
 }
 
 .hero__title-second {
@@ -341,6 +366,18 @@
         rgba(21, 19, 16, 0.55) 100%
       ),
       linear-gradient(to left, rgba(21, 19, 16, 0.5), rgba(21, 19, 16, 0.05));
+  }
+
+  html[dir="ltr"] .hero__veil {
+    background:
+      linear-gradient(
+        to top,
+        rgba(21, 19, 16, 0.88) 0%,
+        rgba(21, 19, 16, 0.45) 42%,
+        rgba(21, 19, 16, 0.22) 68%,
+        rgba(21, 19, 16, 0.55) 100%
+      ),
+      linear-gradient(to right, rgba(21, 19, 16, 0.5), rgba(21, 19, 16, 0.05));
   }
 
   .hero__title {

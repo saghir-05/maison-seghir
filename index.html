@@ -5,20 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#292722" />
 
-    <title>دارنا كونسبت | للبيت روح، وللجمال حكاية</title>
+    <title>ميزون صغير | بيتٌ صغير، حكايةٌ كبيرة.</title>
     <meta
       name="description"
-      content="دارنا كونسبت — ديكور، فنون المائدة، ومستلزمات المنزل. تفاصيل تجمع بين روح البيت المغربي وهدوء التصميم المعاصر."
+      content="ديكور، فنون المائدة، ومستلزمات المنزل. تفاصيل تجمع بين روح البيت المغربي وهدوء التصميم المعاصر."
     />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="دارنا كونسبت | للبيت روح، وللجمال حكاية" />
+    <meta property="og:site_name" content="Maison Seghir" />
+    <meta property="og:title" content="ميزون صغير | بيتٌ صغير، حكايةٌ كبيرة." />
     <meta
       property="og:description"
-      content="ديكور، فنون المائدة، ومستلزمات المنزل. تفاصيل صغيرة تصنع دفئاً كبيراً."
+      content="ديكور، فنون المائدة، ومستلزمات المنزل. تفاصيل تجمع بين روح البيت المغربي وهدوء التصميم المعاصر."
     />
     <meta property="og:image" content="/images/hero-poster.webp" />
     <meta property="og:locale" content="ar_MA" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
@@ -45,14 +47,25 @@
     />
 
     <script>
-      document.documentElement.classList.add("js");
+      (function () {
+        document.documentElement.classList.add("js");
+
+        var supported = ["ar", "fr", "en", "es"];
+        var language = window.location.pathname.split("/")[1];
+
+        if (supported.indexOf(language) !== -1) {
+          document.documentElement.lang = language;
+          document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+        }
+      })();
     </script>
   </head>
   <body>
     <div id="root"></div>
     <noscript>
-      <p style="padding: 2rem; font-family: sans-serif; text-align: center">
-        يرجى تفعيل JavaScript لعرض موقع دارنا كونسبت.
+      <p style="padding: 2rem; font-family: sans-serif; text-align: center; line-height: 1.8">
+        This concept site needs JavaScript. · Ce site concept nécessite JavaScript. ·
+        Este sitio conceptual necesita JavaScript. · هذا الموقع يحتاج إلى تفعيل JavaScript.
       </p>
     </noscript>
     <script type="module" src="/src/main.jsx"></script>

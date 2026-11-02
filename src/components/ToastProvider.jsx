@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { ToastContext } from "./ToastContext";
 import "./Toast.css";
 
@@ -8,6 +9,7 @@ import "./Toast.css";
  * (unconfigured WhatsApp, future product pages, etc.).
  */
 export function ToastProvider({ children }) {
+  const { t } = useTranslation();
   const [message, setMessage] = useState(null);
   const timer = useRef(null);
 
@@ -36,7 +38,7 @@ export function ToastProvider({ children }) {
               type="button"
               className="toast__close"
               onClick={() => setMessage(null)}
-              aria-label="إغلاق التنبيه"
+              aria-label={t("a11y.closeToast")}
             >
               <X size={15} strokeWidth={1.6} aria-hidden="true" />
             </button>

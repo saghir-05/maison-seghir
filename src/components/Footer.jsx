@@ -1,8 +1,11 @@
+import { Link, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import Logo from "./Logo";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { categories } from "../data/categories";
 import { siteConfig, getSocialLink, getWhatsAppLink } from "../data/site";
 import { useToast } from "./ToastContext";
+import { useLocalized } from "../hooks/useLocalized";
 import { FacebookIcon, InstagramIcon } from "./SocialIcons";
 import { ArrowUp } from "lucide-react";
 import "./Footer.css";
@@ -10,13 +13,17 @@ import "./Footer.css";
 const YEAR = new Date().getFullYear();
 
 export default function Footer() {
+  const { t, i18n } = useTranslation();
+  const { lang = "ar" } = useParams();
+  const pick = useLocalized();
   const notify = useToast();
+  const language = i18n.resolvedLanguage || i18n.language;
   const instagram = getSocialLink("instagram");
   const facebook = getSocialLink("facebook");
-  const whatsapp = getWhatsAppLink();
+  const whatsapp = getWhatsAppLink(language);
 
-  const showPlaceholderToast = (label) =>
-    notify(`${label} ستُضاف بعد التحقق من الحسابات الرسمية لدارنا كونسبت.`);
+  const showPlaceholderToast = (network) =>
+    notify(t("footer.socialToast", { network }));
 
   return (
     <footer className="footer" id="footer">
@@ -24,8 +31,8 @@ export default function Footer() {
         <div className="footer__top">
           <div className="footer__brand">
             <Logo tone="light" asLink={false} />
-            <p className="footer__tagline">{siteConfig.brand.tagline}</p>
-            <p className="footer__about">{siteConfig.demo.note}</p>
+            <p className="footer__tagline">{t("brand.tagline")}</p>
+            <p className="footer__about">{t("footer.demoNote")}</p>
             <div className="footer__socials">
               {instagram ? (
                 <a
@@ -33,7 +40,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="footer__social"
-                  aria-label="إنستغرام — دارنا كونسبت"
+                  aria-label={t("footer.instagramAria")}
                 >
                   <InstagramIcon size={18} />
                 </a>
@@ -41,8 +48,8 @@ export default function Footer() {
                 <button
                   type="button"
                   className="footer__social"
-                  onClick={() => showPlaceholderToast("رابط إنستغرام")}
-                  aria-label="إنستغرام — رابط قيد الإضافة"
+                  onClick={() => showPlaceholderToast("Instagram")}
+                  aria-label={t("footer.instagramPending")}
                 >
                   <InstagramIcon size={18} />
                 </button>
@@ -53,7 +60,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="footer__social"
-                  aria-label="فيسبوك — دارنا كونسبت"
+                  aria-label={t("footer.facebookAria")}
                 >
                   <FacebookIcon size={18} />
                 </a>
@@ -61,8 +68,8 @@ export default function Footer() {
                 <button
                   type="button"
                   className="footer__social"
-                  onClick={() => showPlaceholderToast("رابط فيسبوك")}
-                  aria-label="فيسبوك — رابط قيد الإضافة"
+                  onClick={() => showPlaceholderToast("Facebook")}
+                  aria-label={t("footer.facebookPending")}
                 >
                   <FacebookIcon size={18} />
                 </button>
@@ -71,32 +78,32 @@ export default function Footer() {
           </div>
 
           <div className="footer__col">
-            <p className="footer__heading">تصفحوا</p>
+            <p className="footer__heading">{t("footer.browse")}</p>
             <ul className="footer__links">
               {siteConfig.nav.map((item) => (
                 <li key={item.id}>
-                  <a href={item.href}>{item.label}</a>
+                  <Link to={`/${lang}${item.href}`}>{t(item.labelKey)}</Link>
                 </li>
               ))}
             </ul>
           </div>
 
           <div className="footer__col">
-            <p className="footer__heading">المجموعات</p>
+            <p className="footer__heading">{t("footer.collections")}</p>
             <ul className="footer__links">
               {categories.slice(0, 4).map((category) => (
                 <li key={category.id}>
-                  <a href={category.href}>{category.name}</a>
+                  <Link to={`/${lang}${category.href}`}>{pick(category.name)}</Link>
                 </li>
               ))}
             </ul>
           </div>
 
           <div className="footer__col footer__col--contact">
-            <p className="footer__heading">تواصلوا معنا</p>
+            <p className="footer__heading">{t("footer.contactHeading")}</p>
             <ul className="footer__contact">
               <li>
-                <span className="footer__contact-label">البريد الإلكتروني</span>
+                <span className="footer__contact-label">{t("footer.email")}</span>
                 {siteConfig.contact.email ? (
                   <a
                     className="footer__contact-value"
@@ -106,12 +113,12 @@ export default function Footer() {
                   </a>
                 ) : (
                   <span className="footer__contact-value footer__contact-value--placeholder">
-                    سيُضاف قريباً
+                    {t("footer.comingSoon")}
                   </span>
                 )}
               </li>
               <li>
-                <span className="footer__contact-label">الهاتف</span>
+                <span className="footer__contact-label">{t("footer.phone")}</span>
                 {siteConfig.contact.phone ? (
                   <a
                     className="footer__contact-value"
@@ -122,18 +129,18 @@ export default function Footer() {
                   </a>
                 ) : (
                   <span className="footer__contact-value footer__contact-value--placeholder">
-                    سيُضاف قريباً
+                    {t("footer.comingSoon")}
                   </span>
                 )}
               </li>
               <li>
-                <span className="footer__contact-label">العنوان</span>
+                <span className="footer__contact-label">{t("footer.address")}</span>
                 <span
                   className={`footer__contact-value${
                     siteConfig.contact.address ? "" : " footer__contact-value--placeholder"
                   }`}
                 >
-                  {siteConfig.contact.address || "سيُحدّد قريباً"}
+                  {siteConfig.contact.address || t("footer.addressPending")}
                 </span>
               </li>
             </ul>
@@ -145,18 +152,16 @@ export default function Footer() {
                 rel="noopener noreferrer"
               >
                 <WhatsAppIcon size={17} />
-                واتساب
+                {t("footer.whatsapp")}
               </a>
             ) : (
               <button
                 type="button"
                 className="footer__wa"
-                onClick={() =>
-                  notify("رقم واتساب غير مضاف إلى الإعدادات بعد. أضفوه في src/data/site.js.")
-                }
+                onClick={() => notify(t("footer.whatsappToast"))}
               >
                 <WhatsAppIcon size={17} />
-                واتساب
+                {t("footer.whatsapp")}
               </button>
             )}
           </div>
@@ -165,12 +170,14 @@ export default function Footer() {
         <div className="footer__divider" />
 
         <div className="footer__bottom">
-          <p>© {YEAR} دارنا كونسبت. جميع الحقوق محفوظة.</p>
-          <p className="footer__note">صُنعت هذه النسخة لعرض التصور الأولي للعلامة.</p>
-          <a className="footer__top-link" href="#home">
+          <p>{t("footer.rights", { year: YEAR })}</p>
+          <p className="footer__note">
+            {t("footer.note")} <span>{t("footer.conceptNote")}</span>
+          </p>
+          <Link className="footer__top-link" to={`/${lang}#home`}>
             <ArrowUp size={15} strokeWidth={1.6} aria-hidden="true" />
-            العودة إلى الأعلى
-          </a>
+            {t("footer.backToTop")}
+          </Link>
         </div>
       </div>
     </footer>

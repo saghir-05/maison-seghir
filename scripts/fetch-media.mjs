@@ -1,5 +1,5 @@
 /**
- * Darna Concept — media pipeline
+ * Maison Seghir — media pipeline
  * ------------------------------------------------------------
  * Downloads the temporary, licence-free photography used by the prototype
  * and assembles the cinematic hero loop locally with FFmpeg.
@@ -99,7 +99,7 @@ async function download(url, dest, { force = false } = {}) {
     return { skipped: true, size: (await stat(dest)).size };
   }
   const res = await fetch(url, {
-    headers: { "User-Agent": "Mozilla/5.0 (compatible; DarnaConceptPrototype/1.0)" },
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; MaisonSeghirConcept/1.0)" },
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   const type = res.headers.get("content-type") || "";

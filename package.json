@@ -1,5 +1,5 @@
 {
-  "name": "darna_concept",
+  "name": "maison-seghir",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -11,9 +11,12 @@
     "media": "node scripts/fetch-media.mjs"
   },
   "dependencies": {
+    "i18next": "^26.7.1",
     "lucide-react": "^1.61.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-i18next": "^17.1.11",
+    "react-router-dom": "^7.18.5"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",

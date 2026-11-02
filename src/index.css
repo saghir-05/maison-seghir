@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Darna Concept — design tokens & base layer
-   Arabic-first, RTL-native, editorial art direction.
+   Maison Seghir — design tokens & base layer
+   Arabic-first, RTL-native, with LTR support for French, English and Spanish.
    ========================================================================== */
 
 :root {
@@ -177,6 +177,33 @@ p {
   letter-spacing: -0.01em;
 }
 
+/* Latin locales: Playfair Display for headings, Inter for body copy. Arabic
+   keeps Cairo and its natural rhythm. */
+:is(html[lang="fr"], html[lang="en"], html[lang="es"]) body {
+  font-family: var(--font-latin);
+}
+
+:is(html[lang="fr"], html[lang="en"], html[lang="es"]) h1,
+:is(html[lang="fr"], html[lang="en"], html[lang="es"]) h2,
+:is(html[lang="fr"], html[lang="en"], html[lang="es"]) h3,
+:is(html[lang="fr"], html[lang="en"], html[lang="es"]) h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+:is(html[lang="fr"], html[lang="en"], html[lang="es"]) .eyebrow {
+  font-family: var(--font-latin);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+:is(html[lang="fr"], html[lang="en"], html[lang="es"]) .btn {
+  font-family: var(--font-latin);
+}
+
 /* --------------------------------------------------------------------------
    Layout helpers
    -------------------------------------------------------------------------- */
@@ -313,7 +340,9 @@ p {
   }
   .section-head__aside {
     width: 100%;
+    flex-wrap: wrap;
     justify-content: space-between;
+    gap: 8px 1.1rem;
   }
 }
 
@@ -446,6 +475,10 @@ p {
   transform: translateX(-4px);
 }
 
+[dir="ltr"] .link-arrow:hover svg {
+  transform: translateX(4px);
+}
+
 .link-arrow--light {
   color: var(--ivory);
 }
@@ -508,6 +541,41 @@ html.js [data-reveal].is-in {
 
 html.js [data-reveal].is-in {
   will-change: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Localised 404
+   -------------------------------------------------------------------------- */
+
+.not-found {
+  display: grid;
+  min-block-size: 72vh;
+  place-items: center;
+  background: var(--ivory-deep);
+}
+
+.not-found__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-inline-size: 640px;
+  padding-block: clamp(40px, 8vw, 80px);
+  text-align: center;
+}
+
+.not-found h1 {
+  margin-block: 1.1rem 0.9rem;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+}
+
+.not-found__text {
+  max-inline-size: 48ch;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.not-found .btn {
+  margin-block-start: 1.7rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

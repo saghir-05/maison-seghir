@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { Link, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import DirectionalArrow from "./DirectionalArrow";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import "./HeroVideo.css";
@@ -10,6 +12,8 @@ const DESKTOP_POSTER = "/images/hero-poster.webp";
 const MOBILE_POSTER = "/images/hero-poster-mobile.webp";
 
 export default function HeroVideo() {
+  const { t } = useTranslation();
+  const { lang = "ar" } = useParams();
   const isMobile = useMediaQuery("(max-width: 767px)");
   const reducedMotion = usePrefersReducedMotion();
   const sectionRef = useRef(null);
@@ -102,59 +106,60 @@ export default function HeroVideo() {
         <div className="hero__copy">
           <p className="hero__kicker">
             <span className="hero__kicker-line" aria-hidden="true" />
-            <span className="latin">Darna Concept</span>
+            <span className="latin">Maison Seghir</span>
             <span className="hero__kicker-dot" aria-hidden="true">
               ◆
             </span>
-            <span className="hero__kicker-ar">المغرب</span>
+            <span className="hero__kicker-ar">{t("brand.country")}</span>
           </p>
 
           <h1 id="hero-title" className="hero__title">
-            للبيت روح،
+            {t("hero.titleLine1")}
             <br />
             <span className="hero__title-second">
-              وللجمال حكاية<span className="hero__title-dot">.</span>
+              {t("hero.titleLine2")}
+              <span className="hero__title-dot">.</span>
             </span>
           </h1>
 
-          <p className="hero__lede">اكتشفوا تفاصيل تضيف إلى بيوتكم لمسة من الجمال والأناقة.</p>
+          <p className="hero__lede">{t("hero.lede")}</p>
 
           <div className="hero__actions">
-            <a className="btn btn--light" href="#products">
-              اكتشفوا مجموعتنا
-              <ArrowLeft size={17} strokeWidth={1.8} aria-hidden="true" />
-            </a>
-            <a className="btn btn--ghost" href="#contact">
-              تواصلوا معنا
-            </a>
+            <Link className="btn btn--light" to={`/${lang}#products`}>
+              {t("hero.ctaPrimary")}
+              <DirectionalArrow size={17} strokeWidth={1.8} aria-hidden="true" />
+            </Link>
+            <Link className="btn btn--ghost" to={`/${lang}#contact`}>
+              {t("hero.ctaSecondary")}
+            </Link>
           </div>
         </div>
 
-        <ul className="hero__meta" aria-label="قيم المجموعة">
+        <ul className="hero__meta" aria-label={t("hero.valuesLabel")}>
           <li>
             <span className="hero__meta-index" aria-hidden="true">
               01
             </span>
-            <span>انتقاء بعناية</span>
+            <span>{t("hero.value1")}</span>
           </li>
           <li>
             <span className="hero__meta-index" aria-hidden="true">
               02
             </span>
-            <span>حرفة مغربية</span>
+            <span>{t("hero.value2")}</span>
           </li>
           <li>
             <span className="hero__meta-index" aria-hidden="true">
               03
             </span>
-            <span>تفاصيل معاصرة</span>
+            <span>{t("hero.value3")}</span>
           </li>
         </ul>
       </div>
 
       <div className="hero__scroll" aria-hidden="true">
         <span className="hero__scroll-line" />
-        <span className="latin hero__scroll-label">Scroll</span>
+        <span className="latin hero__scroll-label">{t("hero.scroll")}</span>
       </div>
 
       <div className="hero__edge" aria-hidden="true" />

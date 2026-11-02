@@ -64,6 +64,23 @@
     );
 }
 
+html[dir="ltr"] .promo__slide::after {
+  background:
+    linear-gradient(
+      to right,
+      rgba(26, 23, 19, 0.78) 0%,
+      rgba(26, 23, 19, 0.46) 42%,
+      rgba(26, 23, 19, 0.18) 68%,
+      rgba(26, 23, 19, 0.38) 100%
+    ),
+    linear-gradient(
+      to top,
+      rgba(26, 23, 19, 0.7) 0%,
+      rgba(26, 23, 19, 0.22) 44%,
+      transparent 74%
+    );
+}
+
 .promo__overlay {
   position: relative;
   z-index: 2;
@@ -108,7 +125,7 @@
   align-items: flex-end;
   gap: 1.2rem;
   flex: none;
-  text-align: left;
+  text-align: end;
 }
 
 .promo__controls {

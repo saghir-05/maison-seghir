@@ -1,0 +1,118 @@
+.lang-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  block-size: 40px;
+  padding-inline: 0.65rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  opacity: 0.82;
+  transition:
+    opacity 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+.lang-select:hover,
+.lang-select:focus-within {
+  opacity: 1;
+  background: var(--nav-hover, rgba(250, 248, 243, 0.1));
+}
+
+.lang-select select {
+  max-inline-size: 7.2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  appearance: none;
+}
+
+.lang-select select:focus-visible {
+  outline: none;
+}
+
+.lang-select option {
+  background: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--font-latin);
+}
+
+.lang-menu {
+  margin-block-start: 1.6rem;
+  padding-block-start: 1.3rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.lang-menu__label {
+  margin-block-end: 0.7rem;
+  color: var(--gold-deep);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lang-menu__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.lang-menu__item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  inline-size: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--muted);
+  text-align: start;
+  transition:
+    border-color 0.25s var(--ease),
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease);
+}
+
+.lang-menu__item:hover,
+.lang-menu__item.is-active {
+  border-color: var(--gold);
+  background: var(--beige-soft);
+  color: var(--charcoal);
+}
+
+.lang-menu__code {
+  font-family: var(--font-latin);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--gold-deep);
+}
+
+.lang-menu__name {
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+[dir="rtl"] .lang-menu__name {
+  font-family: var(--font-ar);
+}
+
+@media (max-width: 1000px) {
+  .navbar__lang {
+    display: none;
+  }
+}
+
+@media (min-width: 1001px) {
+  .navbar__lang {
+    margin-inline-end: 0.2rem;
+  }
+}

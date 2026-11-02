@@ -1,10 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import DirectionalArrow from "./DirectionalArrow";
+import { getCategoryById } from "../data/categories";
 import { products, formatProductPrice } from "../data/products";
+import { useLocalized } from "../hooks/useLocalized";
 import { useToast } from "./ToastContext";
 import "./ProductCarousel.css";
 
 export default function ProductCarousel({ items = products }) {
+  const { t, i18n } = useTranslation();
+  const pick = useLocalized();
+  const language = i18n.resolvedLanguage || i18n.language;
   const track = useRef(null);
   const sectionRef = useRef(null);
   const notify = useToast();
@@ -67,19 +73,16 @@ export default function ProductCarousel({ items = products }) {
       <div className="container">
         <header className="section-head" data-reveal>
           <div className="section-head__lead">
-            <p className="eyebrow">مجموعتنا</p>
+            <p className="eyebrow">{t("products.eyebrow")}</p>
             <h2>
-              انتقاءٌ يروي
-              <em> حكاية الدفء</em>
+              {t("products.title")}
+              <em>{t("products.titleEm")}</em>
             </h2>
-            <p className="section-head__intro">
-              قطع مختارة لخلق مساحات أكثر هدوءاً، أكثر دفئاً، وأصدق تعبيراً عن ذوقكم. المحتوى أدناه
-              تجريبي، وسيُستبدل بالكتالوج الرسمي فور اعتماده.
-            </p>
+            <p className="section-head__intro">{t("products.intro")}</p>
           </div>
           <div className="section-head__aside">
-            <span className="demo-chip">أسماء وصور تجريبية</span>
-            <span className="section-head__latin latin">Selected Pieces</span>
+            <span className="demo-chip">{t("products.demoChip")}</span>
+            <span className="section-head__latin latin">{t("products.latin")}</span>
           </div>
         </header>
 
@@ -89,31 +92,39 @@ export default function ProductCarousel({ items = products }) {
               type="button"
               className="products__ctrl"
               onClick={() => scrollBy("prev")}
-              aria-label="المنتجات السابقة"
+              aria-label={t("products.prev")}
               disabled={!edges.prev}
             >
-              <ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" />
+              <DirectionalArrow
+                direction="back"
+                size={18}
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
             </button>
             <button
               type="button"
               className="products__ctrl"
               onClick={() => scrollBy("next")}
-              aria-label="المنتجات التالية"
+              aria-label={t("products.next")}
               disabled={!edges.next}
             >
-              <ArrowLeft size={18} strokeWidth={1.5} aria-hidden="true" />
+              <DirectionalArrow size={18} strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>
 
           <div className="products__track" ref={track}>
             {items.map((product) => {
-              const price = formatProductPrice(product);
+              const name = pick(product.name);
+              const category = getCategoryById(product.categoryId);
+              const price = formatProductPrice(product, language);
+
               return (
                 <article key={product.id} className="product-card">
                   <div className="product-card__media">
                     <img
                       src={product.image}
-                      alt={product.alt}
+                      alt={pick(product.alt)}
                       loading={loadAll ? "eager" : "lazy"}
                       decoding="async"
                     />
@@ -121,26 +132,24 @@ export default function ProductCarousel({ items = products }) {
                   </div>
                   <div className="product-card__body">
                     <div className="product-card__meta">
-                      <p className="product-card__category">{product.category}</p>
+                      <p className="product-card__category">
+                        {category ? pick(category.name) : ""}
+                      </p>
                       {price ? (
                         <p className="product-card__price">{price}</p>
                       ) : (
-                        <span className="product-card__pill">السعر عند الاستفسار</span>
+                        <span className="product-card__pill">{t("products.priceOnRequest")}</span>
                       )}
                     </div>
-                    <h3 className="product-card__name">{product.name}</h3>
+                    <h3 className="product-card__name">{name}</h3>
                     <button
                       type="button"
                       className="link-arrow product-card__cta"
-                      onClick={() =>
-                        notify(
-                          "صفحة تفاصيل المنتج ستُضاف في المرحلة التالية، بعد اعتماد الكتالوج الرسمي.",
-                        )
-                      }
-                      aria-label={`اكتشف المنتج: ${product.name}`}
+                      onClick={() => notify(t("products.toast"))}
+                      aria-label={t("products.discoverAria", { name })}
                     >
-                      اكتشف المنتج
-                      <ArrowLeft size={15} strokeWidth={1.7} aria-hidden="true" />
+                      {t("products.discover")}
+                      <DirectionalArrow size={15} strokeWidth={1.7} aria-hidden="true" />
                     </button>
                   </div>
                 </article>

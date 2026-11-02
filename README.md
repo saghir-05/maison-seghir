@@ -1,55 +1,70 @@
-# Darna Concept — Homepage Prototype
+# Maison Seghir — Multilingual Concept Homepage
 
-Arabic-first, RTL homepage for **Darna Concept** (دارنا كونسبت), a Moroccan home, décor, tableware and lifestyle store. Built with **React + Vite + JavaScript**, modern CSS and Lucide icons.
+A four-language homepage for **Maison Seghir** (ميزون صغير), a fictional Moroccan home, décor and tableware concept. It is an independent portfolio piece — not a real store, and not a client deliverable.
 
-This is **milestone 1: the homepage only**. There is no backend, database, admin panel, cart or checkout yet.
-
-> **Demo content notice**
-> No official logo, contact details, product catalogue, prices or photography were supplied. Everything visual is a placeholder to validate the design direction. The UI labels demo content in Arabic and never invents prices, reviews, discounts, stock, awards or business history.
+**Slogan:** « بيتٌ صغير، حكايةٌ كبيرة. » — *Une petite maison, une grande histoire.*
 
 ---
 
-## 1. What is included
+## 1. Languages
 
-- Cinematic hero with a generated looping video, poster fallback, overlay, primary/secondary CTAs and reduced-motion support.
-- Navbar that is transparent over the hero and becomes ivory on scroll, with active-section tracking.
-- Search dialog and mobile navigation built on the native `<dialog>` element (focus trap, Escape, backdrop).
+| Language | URL | Direction | Content |
+| --- | --- | --- | --- |
+| Arabic (default) | `/ar` | RTL | Full UI + catalogue |
+| French | `/fr` | LTR | Full UI + catalogue |
+| English | `/en` | LTR | Full UI + catalogue |
+| Spanish | `/es` | LTR | Full UI + catalogue |
+
+- `/` redirects to the visitor's saved choice, then their browser language, then Arabic.
+- The navbar language selector (desktop) and the mobile menu grid switch locale without leaving the current page or anchor.
+- The choice is stored in `localStorage` under `maison-seghir-language`.
+- `<html lang>` / `<html dir>`, the document title, description and Open Graph metadata update per locale.
+- Arabic uses Cairo; French, English and Spanish use Playfair Display for headings and Inter for body copy.
+
+The interface is fully translated. Catalogue names, descriptions, category labels and image alt text live in localised `{ ar, fr, en, es }` objects so the same shape can come from a future API.
+
+---
+
+## 2. Demo content notice
+
+> **This is a concept project for a fictional brand.**
+> No official logo, real store, contact details, product catalogue, prices or photography are represented. Images are licensed Unsplash placeholders; the hero video was assembled locally with FFmpeg from those stills. The interface labels demo content in every language and never invents prices, reviews, stock, discounts, awards or business history.
+
+Contact fields are intentionally empty. The WhatsApp, social and search actions show an explanatory toast until real data exists.
+
+---
+
+## 3. What is included
+
+- Cinematic hero with a locally assembled looping video, poster fallback and reduced-motion support.
+- Transparent-to-ivory navbar with active-section tracking and a language selector.
 - Auto-advancing promotional carousel (6.5 s) with arrows, pagination, hover/focus pause and reduced-motion behaviour.
-- Six category blocks.
+- Six localised category blocks.
 - Horizontally scrollable product rail with keyboard/pointer controls, edge-disabled arrows and API-ready demo data.
 - Brand introduction with layered imagery.
 - Editorial quote band and contact CTA.
-- Footer with contact/social placeholders that automatically become real links once configured.
-- Floating WhatsApp button, accessible toast feedback for prototype-only actions.
-- Responsive layouts verified at **375 / 768 / 1440 px**, RTL throughout, no horizontal page overflow.
+- Footer with contact/social placeholders that become real links once configured.
+- Floating WhatsApp button and accessible toast feedback for prototype-only actions.
+- Search and mobile-navigation dialogs built on the native `<dialog>` element.
+- Locale-aware 404 page.
+- Responsive layouts tested at **375 / 768 / 1440 px** in all four languages, with no horizontal overflow.
 
 ---
 
-## 2. Run it locally
+## 4. Run it locally
 
 ### Requirements
 
-- **Node.js 20.19+ or 22.12+** (developed on Node **22.20.0**, npm **11.7.0**).
-- Windows, macOS or Linux. The commands below use PowerShell.
+- **Node.js 20.19+ or 22.12+** (developed on Node 22.20.0).
+- Windows, macOS or Linux.
 - Internet access on first load for Google Fonts.
 
-### Terminal
-
 ```powershell
-cd D:\darna_concept
 npm install
 npm run dev
 ```
 
 Open the URL printed by Vite, usually **http://localhost:5173/**.
-
-### VS Code
-
-1. **File → Open Folder…** and choose `D:\darna_concept`.
-2. Open the integrated terminal: **Ctrl + `**.
-3. Run `npm install` once, then `npm run dev`.
-4. Edit files under `src/` — Vite hot-reloads the page.
-5. No VS Code extension is required. Optional: install the **Oxc** extension for inline lint feedback.
 
 ### Production build
 
@@ -66,130 +81,154 @@ npm run media            # skips files that already exist
 npm run media -- --force # re-downloads and re-encodes everything
 ```
 
-This downloads the Unsplash stills and rebuilds both hero videos with the bundled `ffmpeg-static`. It needs network access and is **not** part of the normal build.
+This downloads the Unsplash stills and rebuilds both hero videos with `ffmpeg-static`. It needs network access and is not part of the normal build.
 
 ---
 
-## 3. Project structure
+## 5. Project structure
 
 ```text
-D:\darna_concept
-├─ index.html                  RTL document, fonts, SEO meta, poster preload
-├─ package.json                scripts + dependencies
+<project-folder>
+├─ index.html                  early locale/direction script, fonts, fallback meta
+├─ public/
+│  ├─ favicon.svg              MS monogram
+│  ├─ images/                  22 optimized WebP placeholders
+│  └─ media/                   hero videos (desktop + mobile)
 ├─ scripts/
 │  └─ fetch-media.mjs          Unsplash download + FFmpeg hero-video pipeline
-├─ public/
-│  ├─ favicon.svg
-│  ├─ images/                  21 optimized WebP placeholders
-│  └─ media/
-│     ├─ hero-desktop.mp4      1920×1080, 12.6 s, ~3.7 MB
-│     └─ hero-mobile.mp4       1080×1920, 12.6 s, ~2.9 MB
 └─ src/
-   ├─ main.jsx                 React root + providers
-   ├─ App.jsx                  homepage section order
-   ├─ index.css                design tokens, base styles, shared utilities
+   ├─ main.jsx                 React root, Router, i18n bootstrap, toasts
+   ├─ App.jsx                  locale-prefixed routes + root redirect
+   ├─ layouts/
+   │  └─ SiteLayout.jsx        navbar, main outlet, footer, WhatsApp, scroll manager
+   ├─ pages/
+   │  ├─ HomePage.jsx          homepage section order
+   │  └─ NotFoundPage.jsx      localised 404
+   ├─ i18n/
+   │  ├─ languages.js          locale metadata, direction, detection, persistence
+   │  ├─ index.js              i18next resources
+   │  └─ locales/              ar.js, fr.js, en.js, es.js
    ├─ data/
    │  ├─ site.js               brand, nav, contact config, WhatsApp helper
-   │  ├─ categories.js         six category objects
-   │  ├─ products.js           eight demo products + price formatter
-   │  └─ promotions.js         three promotional banners
-   ├─ hooks/                   scroll, active section, media query, reveal, reduced motion
-   └─ components/              one JSX + one CSS file per section/UI piece
+   │  ├─ categories.js         six localised categories + category lookup
+   │  ├─ products.js           eight demo products + locale-aware price formatter
+   │  └─ promotions.js         three localised banners
+   ├─ hooks/                   scroll, reveal, active section, locale sync, direction
+   ├─ utils/localized.js       safe picker for { ar, fr, en, es } fields
+   └─ components/              one JSX + CSS file per UI piece
 ```
 
-### Page order (`src/App.jsx`)
+### Routes
+
+```text
+/            → redirect to saved / browser language / /ar
+/ar          → Arabic homepage (RTL)
+/fr          → French homepage
+/en          → English homepage
+/es          → Spanish homepage
+/:lang/*     → locale-aware 404
+```
+
+### Page order
 
 `Navbar → Hero → Promo carousel → Categories → Products → Brand introduction → Quote → Contact CTA → Footer`
 
 ---
 
-## 4. Editing the content
+## 6. How the i18n layer works
+
+- **UI strings** are nested keys in `src/i18n/locales/*.js` and read with `useTranslation()`.
+- **Catalogue content** uses `{ ar, fr, en, es }` objects and is read with `useLocalized()` (`src/utils/localized.js`).
+- **Direction-aware arrows** use `DirectionalArrow` / `useDirection()`: forward points left in Arabic and right in Latin locales.
+- **Metadata** is synchronised by `useLocaleSync` (title, description, `og:locale`, `<html lang/dir>`).
+- **Routing** uses `react-router-dom`: every page lives under `/:lang`, and the language switcher preserves the current path and hash.
+
+### Add another language
+
+1. Copy `src/i18n/locales/fr.js` to the new locale and translate every value.
+2. Import it in `src/i18n/index.js` and add it to the `resources` map.
+3. Add an entry to `LANGUAGES` in `src/i18n/languages.js` (`label`, `short`, `dir`, `ogLocale`).
+4. Add the new language to `whatsappMessages` in `src/data/site.js`.
+5. Translate the `{ ar, fr, en, es }` objects in `src/data/`.
+
+Routing, the switcher and persistence pick the locale up from `SUPPORTED_LANGUAGES` automatically.
+
+---
+
+## 7. Editing the content
 
 ### Brand, contact and navigation — `src/data/site.js`
 
 | Field | What to enter |
 | --- | --- |
-| `brand.logoUrl` | Path to the official logo, e.g. `/images/logo.svg`. Leave `null` to keep the typographic placeholder wordmark. |
+| `brand.logoUrl` | Path to a final logo, e.g. `/images/logo.svg`. Leave `null` to keep the typographic wordmark. |
 | `contact.whatsapp` | Full international number, **digits only** (Morocco: `212612345678`). |
 | `contact.phone` | Display number; the footer turns it into a `tel:` link. |
 | `contact.email` | Turns into a `mailto:` link. |
 | `contact.address` | Displayed as text only. |
-| `contact.instagram`, `contact.facebook` | Full profile URLs. The footer buttons become real links automatically. |
-| `whatsappMessage` | Pre-filled Arabic message used in `wa.me` links. |
+| `contact.instagram`, `contact.facebook` | Full profile URLs. Footer buttons become real links automatically. |
+| `whatsappMessages` | Pre-filled WhatsApp message per language. |
 
-While a field is empty, the interface shows a discreet **«سيُضاف قريباً» / «سيُحدّد قريباً»** state or an explanatory toast. No fake number, address or profile is used anywhere.
+While a field is empty, the UI shows a translated “coming soon” state or an explanatory toast. No fake number, address or profile is used anywhere.
 
 ### Categories — `src/data/categories.js`
 
-Each object has `id`, `name`, `latin`, `image`, `alt` and `href`. Replace the name, image and link when the official taxonomy is approved. All six currently point to `#products` because category pages do not exist yet.
+Each object has `id`, localised `name`, localised `latin` (decorative label), `image`, localised `alt` and `href`. All six currently point to `#products` because category pages do not exist yet.
 
 ### Products — `src/data/products.js`
 
 ```js
 {
   id: "ceramic-set",
-  name: "طقم أطباق وأكواب سيراميك",
-  category: "فنون المائدة",
+  name: { ar: "…", fr: "…", en: "…", es: "…" },
+  categoryId: "tableware",
   image: "/images/product-ceramic-set.webp",
-  alt: "وصف الصورة",
-  price: null,          // set a number when verified
+  alt: { ar: "…", fr: "…", en: "…", es: "…" },
+  price: null,       // set a number once verified
   currency: "MAD",
   isDemo: true
 }
 ```
 
-- `price: null` renders **«السعر عند الاستفسار»**.
-- A numeric price is formatted with `Intl.NumberFormat("ar-MA", { style: "currency", currency: "MAD" })`.
-- The section is explicitly labelled **«أسماء وصور تجريبية»**.
-- `ProductCarousel`, `CategorySection` and `PromoCarousel` accept an optional prop (`items` / `slides`) so a future Laravel response can be passed in without rewriting the components.
+- `price: null` renders the translated “price on request” label.
+- Numeric prices are formatted with `Intl.NumberFormat` per locale (`ar-MA`, `fr-MA`, `en-MA`, `es-ES`).
+- The section is explicitly labelled as demo content in each language.
+- `ProductCarousel`, `CategorySection` and `PromoCarousel` accept an optional `items` / `slides` prop so a future API response can be passed in without rewriting the components.
 
 ### Promotions — `src/data/promotions.js`
 
-Generic, non-commercial copy only. No discount percentage, deadline or stock claim is present. Add real campaign content only when the owner approves it.
+Generic, non-commercial copy only. No discount percentage, deadline or stock claim exists.
 
 ---
 
-## 5. Hero video — what it is and how to replace it
+## 8. Hero video — what it is
 
-### Honest status
+**The hero video was not generated by AI.**
 
-**The hero video was not generated by AI.** No AI video generator was available in this environment.
+It is an original **12.6-second silent loop assembled locally with FFmpeg** from five free Unsplash photographs. Each still gets a slow zoom, stills crossfade, and the first frame is reprised at the end for a seamless loop.
 
-It is an **original 12.6-second cinematic loop assembled locally with FFmpeg** from five free Unsplash photographs. Each still gets a slow zoom, stills crossfade into each other, and the first frame is reprised at the end so the loop is seamless. It contains **no audio**.
-
-- Desktop: `public/media/hero-desktop.mp4` — 1920×1080, H.264 High, 30 fps, ~3.7 MB.
-- Mobile: `public/media/hero-mobile.mp4` — 1080×1920, H.264 High, 30 fps, ~2.9 MB.
+- Desktop: `public/media/hero-desktop.mp4` — 1920×1080, H.264, 30 fps, ~3.66 MB.
+- Mobile: `public/media/hero-mobile.mp4` — 1080×1920, H.264, 30 fps, ~2.84 MB.
 - Posters: `public/images/hero-poster.webp`, `hero-poster-mobile.webp`.
 
-This is a **temporary stand-in** until real footage of the store or products is available.
+The component handles autoplay, mute, loop, poster fallback, pause when off-screen or when the tab is hidden, and a poster-only view under `prefers-reduced-motion`.
 
-### Replacing it with real footage
+### Replace it with real footage
 
-1. Keep the same filenames and dimensions to avoid code changes, or edit the four constants at the top of `src/components/HeroVideo.jsx`.
-2. Export a muted, seamless loop. Recommended encoding:
+1. Keep the filenames and dimensions, or edit the four constants at the top of `src/components/HeroVideo.jsx`.
+2. Export a muted, seamless loop, ideally under 4–5 MB:
 
 ```bash
 ffmpeg -i input.mp4 -an -vf "scale=1920:1080" -c:v libx264 -preset slow -crf 23 \
   -profile:v high -pix_fmt yuv420p -movflags +faststart public/media/hero-desktop.mp4
 ```
 
-3. Keep the file under roughly 4–5 MB for mobile-friendliness, and provide a 9:16 mobile crop.
-4. Export a poster frame as WebP, replacing `hero-poster.webp` / `hero-poster-mobile.webp`.
-5. Test: autoplay, mute, loop seam, reduced-motion poster, and slow mobile connections.
-
-The component already handles `autoPlay`, `muted`, `loop`, `playsInline`, `object-fit: cover`, poster fallback, pause when off-screen or when the tab is hidden, and a poster-only view under `prefers-reduced-motion`.
-
-### If you want a true AI-generated video
-
-Use a video tool (Runway, Kling, Sora, Veo, etc.) with a prompt such as:
-
-> Slow cinematic dolly through a sunlit Moroccan home. Ivory walls, warm beige textiles, brass details, handmade ceramic tableware, soft lace shadows, a few dried palm leaves. Understated luxury, editorial interior photography mood, warm natural light, calm and airy. No people, no text, no logos, no fast movement. 10–12 second seamless loop, 16:9, 24–30 fps, muted. Also produce a 9:16 crop for mobile.
-
-Then follow the replacement steps above. Keep the disclosure honest in project notes until the real or AI footage is approved.
+3. Provide a 9:16 mobile crop and matching WebP posters.
+4. Test autoplay, mute, loop seam, reduced-motion poster and slow mobile connections.
 
 ---
 
-## 6. Design system
+## 9. Design system
 
 | Token | Value | Use |
 | --- | --- | --- |
@@ -201,65 +240,61 @@ Then follow the replacement steps above. Keep the disclosure honest in project n
 | `--white` | `#FFFFFF` | Cards, highlights |
 
 - **Arabic:** Cairo (headings and body).
-- **Latin display:** Playfair Display for the brand wordmark and editorial headings.
-- **Latin body:** Inter for small labels and interface text.
-- **RTL:** `dir="rtl"` and `lang="ar"` on `<html>`; logical CSS properties (`margin-inline`, `inset-inline`, `padding-block`) used throughout. Latin strings are explicitly `dir="ltr"` where needed.
-- **Breakpoints:** content widths and layout adapt around 1080 px, 900 px, 767 px, 720 px and 640 px. Primary QA widths are 375, 768 and 1440.
-- **Motion:** IntersectionObserver reveals, restrained hovers, carousel transitions. All important motion is disabled or reduced under `prefers-reduced-motion`.
+- **Latin display:** Playfair Display for editorial headings.
+- **Latin body:** Inter for interface and body text.
+- **Direction:** logical CSS properties (`margin-inline`, `inset-inline`, `padding-block`) plus explicit `html[dir="ltr"]` overrides for directional gradients and hover transforms.
+- **Breakpoints:** 1080, 1000, 920, 767, 720, 640, 520 and 380 px. Primary QA widths are 375, 768 and 1440.
+- **Motion:** IntersectionObserver reveals, restrained hovers, carousel transitions; reduced under `prefers-reduced-motion`.
 
-Shared styles and tokens live in `src/index.css`; each component owns its CSS beside it.
+Shared tokens and utilities live in `src/index.css`; each component owns its CSS beside it.
 
 ---
 
-## 7. Accessibility and performance
+## 10. Accessibility and performance
 
-Implemented and verified:
-
-- Semantic landmarks, one `<h1>`, skip link, visible `:focus-visible` styles.
+- Semantic landmarks, one `<h1>` per page, skip link, visible `:focus-visible` styles.
 - Native modal dialogs with explicit Tab trapping, Escape close, initial focus and body scroll lock.
-- Keyboard-operable carousel and product rail; arrows disable at the edges.
+- Keyboard-operable carousel and product rail; controls disable at the edges.
 - Carousel pauses on hover/focus; `aria-live` toast announcements.
-- Video is muted, decorative (`aria-hidden`), paused off-screen and replaced by a poster under reduced motion.
-- Descriptive Arabic `alt` text for every meaningful image.
-- **axe-core:** 0 violations at 1440, 768 and 375 px (WCAG 2.1 A/AA + best-practice rules).
-- No horizontal overflow at any tested width; no console or page errors.
-- Native lazy loading for below-the-fold images; the horizontal product rail switches off-screen cards to eager loading once the section approaches the viewport.
-- WebP imagery, compressed MP4s, poster preload, font preconnect, `fetchPriority="high"` on the hero poster.
+- Decorative video is `aria-hidden`, muted and paused off-screen.
+- Localised `alt` text for every meaningful image.
+- axe-core target: 0 violations in all four locales at 1440, 768 and 375 px.
+- No horizontal overflow at tested widths; no console errors.
+- Native lazy loading below the fold; the product rail switches off-screen cards to eager once nearby.
+- WebP imagery, compressed MP4s, poster preload, font preconnect and `fetchPriority="high"` on the hero poster.
 - `npm run build` and `npm run lint` pass cleanly.
 
 ---
 
-## 8. Path to Laravel + MySQL
+## 11. Deployment note
 
-The frontend is intentionally backend-free, but shaped for it:
+This is a single-page app with locale-prefixed routes. Configure the host to fall back to `index.html` for unknown paths, otherwise a direct visit to `/fr` or `/es` will 404.
 
-- Content lives in plain arrays that mirror API payloads.
-- `ProductCarousel`, `CategorySection` and `PromoCarousel` accept data through props.
-- Contact details and the WhatsApp deep link are centralised in `site.js`.
-- No component depends on a CMS-specific field.
-
-A later integration can look like:
-
-```jsx
-const [products, setProducts] = useState([]);
-
-useEffect(() => {
-  fetch("/api/products")
-    .then((response) => response.json())
-    .then(setProducts)
-    .catch(() => setProducts([]));
-}, []);
-
-<ProductCarousel items={products} />
-```
-
-Suggested Laravel resources: `Product`, `Category`, `Promotion`, `SiteSetting`, `ContactMessage`. Keep `price` nullable in the schema so “price on request” remains a valid state.
+- **Netlify:** add `/* /index.html 200` to `_redirects` or a SPA fallback in `netlify.toml`.
+- **Vercel:** a catch-all rewrite to `/index.html`.
+- **Nginx:** `try_files $uri $uri/ /index.html;`.
+- **Apache:** a `.htaccess` rewrite to `index.html`.
+- `npm run preview` already serves the built SPA locally.
 
 ---
 
-## 9. What is deliberately missing
+## 12. Path to Laravel + MySQL
 
-- Official logo, photography, product catalogue, prices and verified contact/social details.
+The frontend is intentionally backend-free but shaped for an API:
+
+- Content lives in plain arrays that mirror API payloads.
+- Components accept data through props.
+- Localised fields already use the `{ ar, fr, en, es }` shape.
+- Contact details and WhatsApp deep links are centralised in `site.js`.
+- No component depends on a CMS-specific field.
+
+Suggested Laravel resources: `Product`, `Category`, `Promotion`, `SiteSetting`, `ContactMessage`. Keep `price` nullable so “price on request” remains a valid state.
+
+---
+
+## 13. What is deliberately missing
+
+- Official logo, real photography, product catalogue, prices and verified contact/social details.
 - Category pages, product detail pages, cart, checkout, customer accounts.
 - Real search (the dialog explains it is a prototype).
 - Backend, database, admin dashboard, CMS, analytics, cookie banner.
@@ -270,13 +305,13 @@ Search, product CTAs and unconfigured WhatsApp/social/contact actions show a cle
 
 ---
 
-## 10. Suggested next milestones
+## 14. Suggested next milestones
 
-1. Owner review of this homepage direction and content hierarchy.
-2. Supply the official logo, real photos/video, contact details, social URLs and approved product catalogue.
+1. Review the multilingual homepage direction and content hierarchy.
+2. Replace the wordmark with a final logo and supply real photography/video.
 3. Build category and product detail pages with real data and prices.
 4. Laravel API + MySQL, then connect search, catalogue and contact forms.
-5. Cart/checkout only if the business confirms online sales.
+5. Cart/checkout only if online sales are confirmed.
 6. Final SEO, analytics, legal pages and deployment.
 
 See **CREDITS.md** for photography, font and library licensing.

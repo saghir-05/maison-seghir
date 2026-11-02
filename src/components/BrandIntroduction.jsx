@@ -1,7 +1,12 @@
-import { ArrowLeft } from "lucide-react";
+import { Link, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import DirectionalArrow from "./DirectionalArrow";
 import "./BrandIntroduction.css";
 
 export default function BrandIntroduction() {
+  const { t } = useTranslation();
+  const { lang = "ar" } = useParams();
+
   return (
     <section id="about" className="brand section">
       <div className="brand__inner container">
@@ -10,18 +15,22 @@ export default function BrandIntroduction() {
             <figure className="brand__figure">
               <img
                 src="/images/about-craft.webp"
-                alt="يد حرفية تشكل الفخار على دولاب الخزف"
+                alt={t("about.altCraft")}
                 loading="lazy"
                 decoding="async"
               />
               <figcaption className="brand__caption">
-                <span className="latin">Artisanat marocain</span>
+                <span className="latin">{t("about.caption")}</span>
               </figcaption>
             </figure>
-            <figure className="brand__figure brand__figure--overlay" data-reveal style={{ "--reveal-delay": "160ms" }}>
+            <figure
+              className="brand__figure brand__figure--overlay"
+              data-reveal
+              style={{ "--reveal-delay": "160ms" }}
+            >
               <img
                 src="/images/about-detail.webp"
-                alt="أطباق سيراميك ذات طابع دافئ"
+                alt={t("about.altDetail")}
                 loading="lazy"
                 decoding="async"
               />
@@ -29,29 +38,19 @@ export default function BrandIntroduction() {
           </div>
 
           <div className="brand__content" data-reveal style={{ "--reveal-delay": "140ms" }}>
-            <p className="eyebrow">من نحن</p>
+            <p className="eyebrow">{t("about.eyebrow")}</p>
             <h2>
-              روح البيت
-              <em> في كل تفصيل</em>
+              {t("about.title")}
+              <em>{t("about.titleEm")}</em>
             </h2>
-            <p className="brand__lead">
-              دارنا كونسبت قصة انتقاء تهدف إلى جمع أرقى القطع من الديكور، وفنون المائدة،
-              ومستلزمات المنزل، حيث يلتقي التراث المغربي بالذوق المعاصر.
-            </p>
-            <p className="brand__text">
-              نؤمن بأن الجمال يكمن في الهدوء: في ملمس السيراميك، في دفء الخشب، وفي ضوء هادئ
-              يملأ المساحة. كل قطعة تُختار بعناية لإضفاء لمسة من الأناقة الدافئة على روتين الحياة
-              اليومي، دون إفراط، ودون زينة زائدة.
-            </p>
-            <p className="brand__text">
-              هذا الموقع نموذج أولي لعرض رؤية العلامة — بعض التفاصيل قيد التحقق، وسيُكملها المحتوى
-              الرسمي قريباً.
-            </p>
+            <p className="brand__lead">{t("about.lead")}</p>
+            <p className="brand__text">{t("about.text1")}</p>
+            <p className="brand__text">{t("about.text2")}</p>
             <div className="brand__actions">
-              <a className="btn btn--outline" href="#contact">
-                تواصلوا مع دارنا كونسبت
-                <ArrowLeft size={17} strokeWidth={1.8} aria-hidden="true" />
-              </a>
+              <Link className="btn btn--outline" to={`/${lang}#contact`}>
+                {t("about.cta")}
+                <DirectionalArrow size={17} strokeWidth={1.8} aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </div>

@@ -1,21 +1,21 @@
 /**
- * Central brand & contact configuration.
+ * Central brand & contact configuration for Maison Seghir.
  *
- * ⚠️ PLACEHOLDERS
- * No verified phone number, e-mail, address or social profile has been
- * supplied for this prototype. Leave the fields empty until they are
- * confirmed — the UI will show a discreet "coming soon" state instead of
- * inventing information.
+ * Maison Seghir is a fictional concept brand created as an independent
+ * portfolio project. No real store, product catalogue or contact detail is
+ * represented here.
+ *
+ * Contact fields stay empty until verified details exist — the interface shows
+ * a discreet "coming soon" state instead of inventing information.
  *
  * WhatsApp format: full international number, digits only.
  * Example for Morocco: "212612345678" (no +, no spaces).
  */
 export const siteConfig = {
   brand: {
-    nameAr: "دارنا كونسبت",
-    nameLatin: "Darna Concept",
-    tagline: "للبيت روح، وللجمال حكاية.",
-    /** Replace with "/images/logo.svg" once the official logo is supplied. */
+    nameAr: "ميزون صغير",
+    nameLatin: "Maison Seghir",
+    /** Replace with "/images/logo.svg" when a final logo is designed. */
     logoUrl: null,
   },
 
@@ -28,31 +28,33 @@ export const siteConfig = {
     facebook: "",
   },
 
-  whatsappMessage:
-    "السلام عليكم، تواصلت معكم عبر موقع دارنا كونسبت وأرغب في الاستفسار عن المجموعة.",
-
-  demo: {
-    enabled: true,
-    label: "نموذج تجريبي",
-    note: "نسخة تجريبية — الصور والأسماء والأسعار لأغراض العرض فقط، وستُستبدل بالمحتوى الرسمي قبل الإطلاق.",
+  /** Pre-filled WhatsApp messages, one per interface language. */
+  whatsappMessages: {
+    ar: "السلام عليكم، تواصلت معكم عبر موقع ميزون صغير وأرغب في الاستفسار عن المجموعة.",
+    fr: "Bonjour, je vous contacte via le site Maison Seghir et je souhaite en savoir plus sur la collection.",
+    en: "Hello, I'm contacting you through the Maison Seghir website and would like to know more about the collection.",
+    es: "Hola, le escribo a través del sitio de Maison Seghir y me gustaría saber más sobre la colección.",
   },
 
   nav: [
-    { id: "home", label: "الرئيسية", href: "#home" },
-    { id: "products", label: "مجموعتنا", href: "#products" },
-    { id: "about", label: "من نحن", href: "#about" },
-    { id: "contact", label: "تواصل معنا", href: "#contact" },
+    { id: "home", href: "#home", labelKey: "nav.home" },
+    { id: "products", href: "#products", labelKey: "nav.products" },
+    { id: "about", href: "#about", labelKey: "nav.about" },
+    { id: "contact", href: "#contact", labelKey: "nav.contact" },
   ],
 };
 
-/** Helper: build a wa.me deep link, or null when no number is configured. */
-export function getWhatsAppLink() {
+/** Build a wa.me deep link, or null when no number is configured. */
+export function getWhatsAppLink(language = "ar") {
   const digits = siteConfig.contact.whatsapp.replace(/\D/g, "");
   if (!digits) return null;
-  return `https://wa.me/${digits}?text=${encodeURIComponent(siteConfig.whatsappMessage)}`;
+
+  const message =
+    siteConfig.whatsappMessages[language] ?? siteConfig.whatsappMessages.ar;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
 export function getSocialLink(key) {
   const value = siteConfig.contact[key];
-  return value ? value : null;
+  return value || null;
 }

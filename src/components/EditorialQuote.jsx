@@ -1,16 +1,20 @@
-import { ArrowLeft } from "lucide-react";
+import { Link, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import DirectionalArrow from "./DirectionalArrow";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { getWhatsAppLink } from "../data/site";
 import { useToast } from "./ToastContext";
 import "./EditorialQuote.css";
 
 export default function EditorialQuote() {
+  const { t } = useTranslation();
+
   return (
-    <section className="quote" aria-label="فلسفة دارنا كونسبت">
+    <section className="quote" aria-label={t("quote.label")}>
       <div className="quote__media">
         <img
           src="/images/editorial-riad.webp"
-          alt="فناء مغربي بأقواس وزخارف معمارية تقليدية"
+          alt={t("quote.imageAlt")}
           loading="lazy"
           decoding="async"
         />
@@ -21,8 +25,8 @@ export default function EditorialQuote() {
           <span className="quote__ornament" aria-hidden="true">
             ◆
           </span>
-          <p className="quote__text">«الجمال ليس ما نراه فقط، بل ما نشعر به حين نعود إلى البيت.»</p>
-          <p className="quote__cite latin">Darna Concept — Maroc</p>
+          <p className="quote__text">{t("quote.text")}</p>
+          <p className="quote__cite latin">{t("quote.cite")}</p>
         </div>
       </div>
       <div className="quote__edge" aria-hidden="true" />
@@ -31,24 +35,24 @@ export default function EditorialQuote() {
 }
 
 export function ContactCta() {
+  const { t, i18n } = useTranslation();
+  const { lang = "ar" } = useParams();
   const notify = useToast();
-  const whatsapp = getWhatsAppLink();
+  const language = i18n.resolvedLanguage || i18n.language;
+  const whatsapp = getWhatsAppLink(language);
 
   return (
     <section id="contact" className="contact section">
       <div className="contact__pattern" aria-hidden="true" />
       <div className="container contact__inner">
         <div className="contact__lead" data-reveal>
-          <p className="eyebrow">تواصل معنا</p>
+          <p className="eyebrow">{t("contact.eyebrow")}</p>
           <h2>
-            لنضِف إلى بيتكم
-            <em> لمسةً تشبهكم.</em>
+            {t("contact.title")}
+            <em>{t("contact.titleEm")}</em>
           </h2>
-          <p className="contact__text">
-            للاستفسار عن المجموعة أو لطلب خاص، يسعدنا أن نسمع منكم. نعود إليكم بمعلومات التواصل
-            الرسمية قبل الإطلاق.
-          </p>
-          <p className="contact__note">قناة واتساب قيد الإعداد — ستُفعّل عند اعتماد الرقم الرسمي.</p>
+          <p className="contact__text">{t("contact.text")}</p>
+          <p className="contact__note">{t("contact.note")}</p>
         </div>
 
         <div className="contact__aside" data-reveal style={{ "--reveal-delay": "120ms" }}>
@@ -61,26 +65,24 @@ export function ContactCta() {
                 rel="noopener noreferrer"
               >
                 <WhatsAppIcon size={19} />
-                تواصلوا عبر واتساب
+                {t("contact.whatsapp")}
               </a>
             ) : (
               <button
                 type="button"
                 className="btn btn--gold"
-                onClick={() =>
-                  notify("رقم واتساب غير مضاف إلى الإعدادات بعد. أضفوه في src/data/site.js.")
-                }
+                onClick={() => notify(t("contact.whatsappToast"))}
               >
                 <WhatsAppIcon size={19} />
-                تواصلوا عبر واتساب
+                {t("contact.whatsapp")}
               </button>
             )}
-            <a className="btn btn--outline" href="#products">
-              اكتشفوا مجموعتنا
-              <ArrowLeft size={16} strokeWidth={1.8} aria-hidden="true" />
-            </a>
+            <Link className="btn btn--outline" to={`/${lang}#products`}>
+              {t("contact.secondary")}
+              <DirectionalArrow size={16} strokeWidth={1.8} aria-hidden="true" />
+            </Link>
           </div>
-          <p className="contact__latin latin">Darna Concept — Art de vivre</p>
+          <p className="contact__latin latin">{t("contact.latin")}</p>
         </div>
       </div>
     </section>

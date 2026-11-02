@@ -60,6 +60,13 @@
   text-shadow: 0 2px 30px rgba(18, 16, 13, 0.3);
 }
 
+:is(html[lang="fr"], html[lang="en"], html[lang="es"]) .quote__text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
 .quote__cite {
   margin-block-start: 1.6rem;
   font-size: 0.56rem;
@@ -94,6 +101,11 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23292722' stroke-width='0.55' opacity='0.16'%3E%3Cpath d='M48 6 60 18 48 30 36 18Z'/%3E%3Cpath d='M18 36 30 48 18 60 6 48Z'/%3E%3Cpath d='M78 36 90 48 78 60 66 48Z'/%3E%3Cpath d='M48 66 60 78 48 90 36 78Z'/%3E%3C/g%3E%3C/svg%3E");
   mask-image: linear-gradient(to left, transparent, #000 65%);
   -webkit-mask-image: linear-gradient(to left, transparent, #000 65%);
+}
+
+html[dir="ltr"] .contact__pattern {
+  mask-image: linear-gradient(to right, transparent, #000 65%);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 65%);
 }
 
 .contact__inner {
@@ -140,7 +152,7 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 1.4rem;
-  text-align: left;
+  text-align: end;
 }
 
 .contact__actions {

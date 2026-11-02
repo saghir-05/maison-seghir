@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Link, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import DirectionalArrow from "./DirectionalArrow";
 import { promotions } from "../data/promotions";
+import { useDirection } from "../hooks/useDirection";
+import { useLocalized } from "../hooks/useLocalized";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import "./PromoCarousel.css";
 
@@ -8,11 +13,18 @@ const INTERVAL = 6500;
 const FADE = 850;
 
 export default function PromoCarousel({ slides = promotions }) {
+  const { t } = useTranslation();
+  const { lang = "ar" } = useParams();
+  const pick = useLocalized();
+  const rtl = useDirection() === "rtl";
   const reducedMotion = usePrefersReducedMotion();
   const [active, setActive] = useState(0);
   const [transitioning, setTransitioning] = useState(false);
   const timer = useRef(null);
   const busy = useRef(false);
+
+  const PrevIcon = rtl ? ChevronRight : ChevronLeft;
+  const NextIcon = rtl ? ChevronLeft : ChevronRight;
 
   const goTo = useCallback(
     (index) => {
@@ -32,7 +44,10 @@ export default function PromoCarousel({ slides = promotions }) {
   );
 
   const next = useCallback(() => goTo((active + 1) % slides.length), [active, slides.length, goTo]);
-  const prev = useCallback(() => goTo((active - 1 + slides.length) % slides.length), [active, slides.length, goTo]);
+  const prev = useCallback(
+    () => goTo((active - 1 + slides.length) % slides.length),
+    [active, slides.length, goTo],
+  );
 
   useEffect(() => {
     if (reducedMotion || slides.length <= 1) return undefined;
@@ -74,40 +89,53 @@ export default function PromoCarousel({ slides = promotions }) {
 
         <div className="promo__overlay container">
           <div className="promo__content" data-reveal>
-            <p className="eyebrow eyebrow--light">{slide.eyebrow}</p>
-            <h2 id="promo-title">{slide.title}</h2>
-            <p className="promo__desc">{slide.description}</p>
+            <p className="eyebrow eyebrow--light">{pick(slide.eyebrow)}</p>
+            <h2 id="promo-title">{pick(slide.title)}</h2>
+            <p className="promo__desc">{pick(slide.description)}</p>
             <div className="promo__actions">
-              <a className="btn btn--light" href={slide.cta.href}>
-                {slide.cta.label}
-                <ArrowLeft size={17} strokeWidth={1.8} aria-hidden="true" />
-              </a>
+              <Link className="btn btn--light" to={`/${lang}${slide.cta.href}`}>
+                {pick(slide.cta.label)}
+                <DirectionalArrow size={17} strokeWidth={1.8} aria-hidden="true" />
+              </Link>
             </div>
           </div>
 
           <div className="promo__rail" data-reveal style={{ "--reveal-delay": "120ms" }}>
             <div className="promo__controls">
-              <button type="button" className="promo__ctrl" onClick={prev} aria-label="الشريحة السابقة">
-                <ChevronRight size={19} strokeWidth={1.4} aria-hidden="true" />
+              <button
+                type="button"
+                className="promo__ctrl"
+                onClick={prev}
+                aria-label={t("promo.prev")}
+              >
+                <PrevIcon size={19} strokeWidth={1.4} aria-hidden="true" />
               </button>
               <span className="promo__count">
                 <span className="promo__count-current">{String(active + 1).padStart(2, "0")}</span>
                 <span className="promo__count-sep">/</span>
                 <span>{String(slides.length).padStart(2, "0")}</span>
               </span>
-              <button type="button" className="promo__ctrl" onClick={next} aria-label="الشريحة التالية">
-                <ChevronLeft size={19} strokeWidth={1.4} aria-hidden="true" />
+              <button
+                type="button"
+                className="promo__ctrl"
+                onClick={next}
+                aria-label={t("promo.next")}
+              >
+                <NextIcon size={19} strokeWidth={1.4} aria-hidden="true" />
               </button>
             </div>
 
-            <div className="promo__dots" role="tablist" aria-label="تبديل بانر العروض">
+            <div className="promo__dots" role="tablist" aria-label={t("promo.tablist")}>
               {slides.map((item, index) => (
                 <button
                   key={item.id}
                   type="button"
                   role="tab"
                   aria-selected={index === active}
-                  aria-label={`عرض شريحة ${index + 1}: ${item.title}`}
+                  aria-label={t("promo.slideLabel", {
+                    index: index + 1,
+                    title: pick(item.title),
+                  })}
                   className={`promo__dot${index === active ? " is-active" : ""}`}
                   onClick={() => goTo(index)}
                 />

@@ -1,37 +1,27 @@
-import Navbar from "./components/Navbar";
-import HeroVideo from "./components/HeroVideo";
-import PromoCarousel from "./components/PromoCarousel";
-import CategorySection from "./components/CategorySection";
-import ProductCarousel from "./components/ProductCarousel";
-import BrandIntroduction from "./components/BrandIntroduction";
-import EditorialQuote, { ContactCta } from "./components/EditorialQuote";
-import Footer from "./components/Footer";
-import WhatsAppButton from "./components/WhatsAppButton";
-import { useRevealOnScroll } from "./hooks/useRevealOnScroll";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import SiteLayout from "./layouts/SiteLayout";
+import HomePage from "./pages/HomePage";
+import NotFoundPage from "./pages/NotFoundPage";
+import { DEFAULT_LANGUAGE, detectPreferredLanguage } from "./i18n/languages";
+
+function RootRedirect() {
+  const { hash } = useLocation();
+  const language = detectPreferredLanguage();
+
+  return <Navigate to={`/${language}${hash}`} replace />;
+}
 
 export default function App() {
-  useRevealOnScroll();
-
   return (
-    <>
-      <a className="skip-link" href="#main">
-        تخطوا إلى المحتوى
-      </a>
+    <Routes>
+      <Route path="/" element={<RootRedirect />} />
 
-      <Navbar />
+      <Route path="/:lang" element={<SiteLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
 
-      <main id="main">
-        <HeroVideo />
-        <PromoCarousel />
-        <CategorySection />
-        <ProductCarousel />
-        <BrandIntroduction />
-        <EditorialQuote />
-        <ContactCta />
-      </main>
-
-      <Footer />
-      <WhatsAppButton />
-    </>
+      <Route path="*" element={<Navigate to={`/${DEFAULT_LANGUAGE}`} replace />} />
+    </Routes>
   );
 }

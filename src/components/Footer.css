@@ -98,6 +98,10 @@
   transform: translateX(-4px);
 }
 
+[dir="ltr"] .footer__links a:hover {
+  transform: translateX(4px);
+}
+
 .footer__contact {
   display: flex;
   flex-direction: column;

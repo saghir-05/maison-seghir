@@ -299,6 +299,14 @@
   transform: none;
 }
 
+[dir="ltr"] .menu-dialog__arrow {
+  transform: translateX(-8px);
+}
+
+[dir="ltr"] .menu-dialog__nav a:hover .menu-dialog__arrow {
+  transform: none;
+}
+
 .menu-dialog__footer {
   position: relative;
   z-index: 2;
