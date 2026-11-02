@@ -1,4 +1,4 @@
-import { Globe } from "lucide-react";
+import { Check, Globe } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import {
@@ -27,27 +27,41 @@ function useChangeLanguage() {
   };
 }
 
-/** Compact native select used in the desktop navbar. */
+/** Segmented language control used in the desktop navbar. */
 export function LanguageSwitcher() {
   const { t } = useTranslation();
   const { current, changeTo } = useChangeLanguage();
 
   return (
-    <label className="lang-select navbar__lang">
-      <Globe size={15} strokeWidth={1.6} aria-hidden="true" />
-      <span className="sr-only">{t("language.label")}</span>
-      <select
-        value={current}
-        aria-label={t("language.label")}
-        onChange={(event) => changeTo(event.target.value)}
-      >
-        {SUPPORTED_LANGUAGES.map((code) => (
-          <option key={code} value={code} lang={code}>
-            {LANGUAGES[code].label}
-          </option>
-        ))}
-      </select>
-    </label>
+    <div
+      className="lang-switch navbar__lang"
+      role="group"
+      aria-label={t("language.label")}
+    >
+      <Globe size={14} strokeWidth={1.6} aria-hidden="true" />
+
+      <div className="lang-switch__track">
+        {SUPPORTED_LANGUAGES.map((code) => {
+          const language = LANGUAGES[code];
+          const active = code === current;
+
+          return (
+            <button
+              key={code}
+              type="button"
+              lang={code}
+              className={`lang-switch__option${active ? " is-active" : ""}`}
+              aria-current={active ? "true" : undefined}
+              title={language.label}
+              onClick={() => changeTo(code)}
+            >
+              <span className="lang-switch__code">{language.short}</span>
+              <span className="sr-only">{` ${language.label}`}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
@@ -79,6 +93,12 @@ export function LanguageMenu({ onSelect }) {
               >
                 <span className="lang-menu__code">{language.short}</span>
                 <span className="lang-menu__name">{language.label}</span>
+                <Check
+                  size={14}
+                  strokeWidth={2.2}
+                  className={`lang-menu__check${active ? "" : " is-hidden"}`}
+                  aria-hidden="true"
+                />
               </button>
             </li>
           );
