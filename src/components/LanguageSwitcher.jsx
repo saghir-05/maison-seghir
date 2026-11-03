@@ -1,4 +1,5 @@
-import { Check, Globe } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, ChevronDown, Globe } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import {
@@ -27,40 +28,105 @@ function useChangeLanguage() {
   };
 }
 
-/** Segmented language control used in the desktop navbar. */
+/** Compact language disclosure used in the desktop navbar. */
 export function LanguageSwitcher() {
-  const { t } = useTranslation();
   const { current, changeTo } = useChangeLanguage();
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef(null);
+  const triggerRef = useRef(null);
+  const currentLanguage = LANGUAGES[current];
+
+  useEffect(() => {
+    if (!open) return;
+
+    const root = rootRef.current;
+    const trigger = triggerRef.current;
+    const closeOnOutside = (event) => {
+      if (!root?.contains(event.target)) setOpen(false);
+    };
+    const closeOnEscape = (event) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      trigger?.focus();
+    };
+    const closeOnFocusOut = (event) => {
+      if (!root?.contains(event.relatedTarget)) setOpen(false);
+    };
+
+    document.addEventListener("pointerdown", closeOnOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    root?.addEventListener("focusout", closeOnFocusOut);
+
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+      root?.removeEventListener("focusout", closeOnFocusOut);
+    };
+  }, [open]);
 
   return (
-    <div
-      className="lang-switch navbar__lang"
-      role="group"
-      aria-label={t("language.label")}
-    >
-      <Globe size={14} strokeWidth={1.6} aria-hidden="true" />
+    <div className="lang-switch navbar__lang" ref={rootRef}>
+      <button
+        ref={triggerRef}
+        type="button"
+        className="lang-switch__trigger"
+        aria-expanded={open}
+        aria-controls="language-options"
+        onClick={() => setOpen((value) => !value)}
+      >
+        <Globe size={14} strokeWidth={1.6} aria-hidden="true" />
+        <span className="lang-switch__code">{currentLanguage.short}</span>
+        <span className="sr-only">{currentLanguage.label}</span>
+        <ChevronDown
+          className="lang-switch__chevron"
+          size={14}
+          strokeWidth={1.8}
+          aria-hidden="true"
+        />
+      </button>
 
-      <div className="lang-switch__track">
-        {SUPPORTED_LANGUAGES.map((code) => {
-          const language = LANGUAGES[code];
-          const active = code === current;
+      {open ? (
+        <div className="lang-switch__menu" id="language-options">
+          <ul>
+            {SUPPORTED_LANGUAGES.map((code) => {
+              const language = LANGUAGES[code];
+              const active = code === current;
 
-          return (
-            <button
-              key={code}
-              type="button"
-              lang={code}
-              className={`lang-switch__option${active ? " is-active" : ""}`}
-              aria-current={active ? "true" : undefined}
-              title={language.label}
-              onClick={() => changeTo(code)}
-            >
-              <span className="lang-switch__code">{language.short}</span>
-              <span className="sr-only">{` ${language.label}`}</span>
-            </button>
-          );
-        })}
-      </div>
+              return (
+                <li key={code}>
+                  <button
+                    type="button"
+                    lang={code}
+                    className={`lang-switch__option${active ? " is-active" : ""}`}
+                    aria-current={active ? "true" : undefined}
+                    onClick={() => {
+                      setOpen(false);
+                      changeTo(code);
+                      triggerRef.current?.focus();
+                    }}
+                  >
+                    <span className="lang-switch__option-code">{language.short}</span>
+                    <span
+                      className="lang-switch__option-name"
+                      dir={language.dir}
+                    >
+                      {language.label}
+                    </span>
+                    {active ? (
+                      <Check
+                        className="lang-switch__check"
+                        size={14}
+                        strokeWidth={2.2}
+                        aria-hidden="true"
+                      />
+                    ) : null}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ) : null}
     </div>
   );
 }

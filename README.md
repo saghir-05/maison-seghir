@@ -16,7 +16,7 @@ A four-language storefront for **Maison Seghir** (ميزون صغير), a fictio
 | Spanish | `/es` | LTR | Full UI + catalogue |
 
 - `/` redirects to the visitor's saved choice, then their browser language, then Arabic.
-- The navbar language selector (desktop) and the mobile menu grid switch locale without leaving the current page or anchor.
+- The navbar language selector (desktop) is a compact dropdown that opens on demand; the mobile menu shows the full grid. Both switch locale without leaving the current page or anchor.
 - The choice is stored in `localStorage` under `maison-seghir-language`.
 - `<html lang>` / `<html dir>`, the document title, description and Open Graph metadata update per locale.
 - Arabic uses Cairo; French, English and Spanish use Playfair Display for headings and Inter for body copy.
