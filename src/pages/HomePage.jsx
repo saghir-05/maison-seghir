@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useRevealOnScroll } from "../hooks/useRevealOnScroll";
+import { usePageMeta } from "../hooks/usePageMeta";
 import HeroVideo from "../components/HeroVideo";
 import PromoCarousel from "../components/PromoCarousel";
 import CategorySection from "../components/CategorySection";
@@ -10,6 +11,7 @@ import EditorialQuote, { ContactCta } from "../components/EditorialQuote";
 
 export default function HomePage() {
   useRevealOnScroll();
+  usePageMeta();
   const { i18n } = useTranslation();
 
   // Re-read the localised copy when the visitor switches language without

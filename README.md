@@ -1,6 +1,6 @@
-# Maison Seghir — Multilingual Concept Homepage
+# Maison Seghir — Multilingual Concept Storefront
 
-A four-language homepage for **Maison Seghir** (ميزون صغير), a fictional Moroccan home, décor and tableware concept. It is an independent portfolio piece — not a real store, and not a client deliverable.
+A four-language storefront for **Maison Seghir** (ميزون صغير), a fictional Moroccan home, décor and tableware concept. It is an independent portfolio piece — not a real store, and not a client deliverable.
 
 **Slogan:** « بيتٌ صغير، حكايةٌ كبيرة. » — *Une petite maison, une grande histoire.*
 
@@ -30,7 +30,7 @@ The interface is fully translated. Catalogue names, descriptions, category label
 > **This is a concept project for a fictional brand.**
 > No official logo, real store, contact details, product catalogue, prices or photography are represented. Images are licensed Unsplash placeholders; the hero video was assembled locally with FFmpeg from those stills. The interface labels demo content in every language and never invents prices, reviews, stock, discounts, awards or business history.
 
-Contact fields are intentionally empty. The WhatsApp, social and search actions show an explanatory toast until real data exists.
+Contact fields are intentionally empty. The WhatsApp and social actions show an explanatory toast until real data exists. Search filters the local demo catalogue and links to category and product pages; it is not a live backend search.
 
 ---
 
@@ -39,8 +39,12 @@ Contact fields are intentionally empty. The WhatsApp, social and search actions 
 - Cinematic hero with a locally assembled looping video, poster fallback and reduced-motion support.
 - Transparent-to-ivory navbar with active-section tracking and a language selector.
 - Auto-advancing promotional carousel (6.5 s) with arrows, pagination, hover/focus pause and reduced-motion behaviour.
-- Six localised category blocks.
-- Horizontally scrollable product rail with keyboard/pointer controls, edge-disabled arrows and API-ready demo data.
+- Six localised category blocks linked to category pages.
+- Horizontally scrollable product rail with keyboard/pointer controls, edge-disabled arrows and API-ready demo data; each card links to its product page.
+- Localised category pages with product grids, counted collection headers, empty-collection states and links to other collections.
+- Localised product detail pages with a two-image gallery, materials, pending dimensions, a generic care note, related products and demo CTAs.
+- Breadcrumbs on detail pages, canonical and hreflang alternates, and per-page Open Graph/Twitter metadata.
+- Local demo search across products and categories, with results linked to detail pages.
 - Brand introduction with layered imagery.
 - Editorial quote band and contact CTA.
 - Footer with contact/social placeholders that become real links once configured.
@@ -103,6 +107,8 @@ This downloads the Unsplash stills and rebuilds both hero videos with `ffmpeg-st
    │  └─ SiteLayout.jsx        navbar, main outlet, footer, WhatsApp, scroll manager
    ├─ pages/
    │  ├─ HomePage.jsx          homepage section order
+   │  ├─ CategoryPage.jsx      collection hero, grid and empty state
+   │  ├─ ProductPage.jsx       gallery, details and related pieces
    │  └─ NotFoundPage.jsx      localised 404
    ├─ i18n/
    │  ├─ languages.js          locale metadata, direction, detection, persistence
@@ -126,6 +132,8 @@ This downloads the Unsplash stills and rebuilds both hero videos with `ffmpeg-st
 /fr          → French homepage
 /en          → English homepage
 /es          → Spanish homepage
+/:lang/category/:slug → localised category page
+/:lang/product/:slug  → localised product detail page
 /:lang/*     → locale-aware 404
 ```
 
@@ -140,7 +148,7 @@ This downloads the Unsplash stills and rebuilds both hero videos with `ffmpeg-st
 - **UI strings** are nested keys in `src/i18n/locales/*.js` and read with `useTranslation()`.
 - **Catalogue content** uses `{ ar, fr, en, es }` objects and is read with `useLocalized()` (`src/utils/localized.js`).
 - **Direction-aware arrows** use `DirectionalArrow` / `useDirection()`: forward points left in Arabic and right in Latin locales.
-- **Metadata** is synchronised by `useLocaleSync` (title, description, `og:locale`, `<html lang/dir>`).
+- **Metadata** is synchronised by `useLocaleSync` (title, description, `og:locale`, canonical, hreflang and `<html lang/dir>`); routed pages register their own title and description through `usePageMeta`.
 - **Routing** uses `react-router-dom`: every page lives under `/:lang`, and the language switcher preserves the current path and hash.
 
 ### Add another language
@@ -173,14 +181,17 @@ While a field is empty, the UI shows a translated “coming soon” state or an 
 
 ### Categories — `src/data/categories.js`
 
-Each object has `id`, localised `name`, localised `latin` (decorative label), `image`, localised `alt` and `href`. All six currently point to `#products` because category pages do not exist yet.
+Each object has `id`, `slug`, localised `name`, localised `latin` (decorative label), localised `description`, `image`, localised `alt` and `href`. Category cards, promotion CTAs and footer links point to `/:lang/category/:slug`; categories with no products render a designed “collection in preparation” state instead of invented products.
 
 ### Products — `src/data/products.js`
 
 ```js
 {
   id: "ceramic-set",
+  slug: "ceramic-set",
   name: { ar: "…", fr: "…", en: "…", es: "…" },
+  description: { ar: "…", fr: "…", en: "…", es: "…" },
+  materials: { ar: "…", fr: "…", en: "…", es: "…" },
   categoryId: "tableware",
   image: "/images/product-ceramic-set.webp",
   alt: { ar: "…", fr: "…", en: "…", es: "…" },
@@ -192,8 +203,9 @@ Each object has `id`, localised `name`, localised `latin` (decorative label), `i
 
 - `price: null` renders the translated “price on request” label.
 - Numeric prices are formatted with `Intl.NumberFormat` per locale (`ar-MA`, `fr-MA`, `en-MA`, `es-ES`).
+- Product detail pages show the product image plus its category image, materials, a pending-dimensions state and a generic care note. No stock, reviews or discounts are invented.
 - The section is explicitly labelled as demo content in each language.
-- `ProductCarousel`, `CategorySection` and `PromoCarousel` accept an optional `items` / `slides` prop so a future API response can be passed in without rewriting the components.
+- `ProductCarousel`, `ProductCard`, `CategoryCard`, `CategorySection` and `PromoCarousel` accept data through props so a future API response can be passed in without rewriting the components.
 
 ### Promotions — `src/data/promotions.js`
 
@@ -235,7 +247,7 @@ ffmpeg -i input.mp4 -an -vf "scale=1920:1080" -c:v libx264 -preset slow -crf 23 
 | `--ivory` | `#FAF8F3` | Page background |
 | `--beige` | `#E9DFD0` | Warm sections, borders, muted text on dark |
 | `--gold` | `#B58B35` | Accents, rules, icons |
-| `--gold-deep` | `#86631F` | Gold text on light backgrounds (contrast-safe) |
+| `--gold-deep` | `#7D5B1C` | Gold text on light backgrounds (contrast-safe) |
 | `--charcoal` | `#292722` | Primary text, dark surfaces |
 | `--white` | `#FFFFFF` | Cards, highlights |
 
@@ -258,8 +270,9 @@ Shared tokens and utilities live in `src/index.css`; each component owns its CSS
 - Carousel pauses on hover/focus; `aria-live` toast announcements.
 - Decorative video is `aria-hidden`, muted and paused off-screen.
 - Localised `alt` text for every meaningful image.
-- axe-core target: 0 violations in all four locales at 1440, 768 and 375 px.
-- No horizontal overflow at tested widths; no console errors.
+- axe-core: 0 violations across the homepage, category pages, product pages, 404 page, search dialog and mobile menu in all four locales at 1440, 768 and 375 px, measured after entrance transitions settle.
+- No horizontal overflow at tested widths; no application console errors. Google Fonts still require network access on first load.
+- 404 routes are marked `noindex, follow` while valid pages publish canonical and hreflang alternates.
 - Native lazy loading below the fold; the product rail switches off-screen cards to eager once nearby.
 - WebP imagery, compressed MP4s, poster preload, font preconnect and `fetchPriority="high"` on the hero poster.
 - `npm run build` and `npm run lint` pass cleanly.
@@ -275,6 +288,7 @@ This is a single-page app with locale-prefixed routes. Configure the host to fal
 - **Nginx:** `try_files $uri $uri/ /index.html;`.
 - **Apache:** a `.htaccess` rewrite to `index.html`.
 - `npm run preview` already serves the built SPA locally.
+- The fallback returns the app shell with an HTTP 200, then the client renders the localised 404 with `noindex, follow`. Add host-level rules for unknown paths if strict 404 status codes are required.
 
 ---
 
@@ -295,23 +309,23 @@ Suggested Laravel resources: `Product`, `Category`, `Promotion`, `SiteSetting`, 
 ## 13. What is deliberately missing
 
 - Official logo, real photography, product catalogue, prices and verified contact/social details.
-- Category pages, product detail pages, cart, checkout, customer accounts.
-- Real search (the dialog explains it is a prototype).
-- Backend, database, admin dashboard, CMS, analytics, cookie banner.
+- Cart, checkout and customer accounts.
+- Backend-driven search, database-driven catalogue and CMS editing (the current search is local demo search only).
+- Backend, database, admin dashboard, analytics, cookie banner.
 - Legal pages (privacy, terms, returns) and shipping information.
 - Reviews, ratings, stock badges, countdowns, awards or business history — intentionally not invented.
 
-Search, product CTAs and unconfigured WhatsApp/social/contact actions show a clear toast instead of navigating to a dead page.
+Unconfigured WhatsApp/social/contact actions and the product request CTA show a clear toast instead of navigating to a dead page.
 
 ---
 
 ## 14. Suggested next milestones
 
-1. Review the multilingual homepage direction and content hierarchy.
+1. Review the full multilingual storefront direction and content hierarchy.
 2. Replace the wordmark with a final logo and supply real photography/video.
-3. Build category and product detail pages with real data and prices.
-4. Laravel API + MySQL, then connect search, catalogue and contact forms.
+3. Prepare deployment for the static frontend.
+4. Laravel API + MySQL, then replace local demo data and connect search, catalogue and contact forms.
 5. Cart/checkout only if online sales are confirmed.
-6. Final SEO, analytics, legal pages and deployment.
+6. Final SEO, analytics, legal pages and ongoing content operations.
 
 See **CREDITS.md** for photography, font and library licensing.

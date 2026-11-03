@@ -80,6 +80,54 @@ export default {
       "La fiche produit sera ajoutée à la prochaine étape, après validation du catalogue officiel.",
   },
 
+  breadcrumbs: {
+    label: "Fil d'Ariane",
+    home: "Accueil",
+    collections: "Collections",
+  },
+
+  categoryPage: {
+    eyebrow: "Collection",
+    count_zero: "{{count}} pièce",
+    count_one: "{{count}} pièce",
+    count_other: "{{count}} pièces",
+    empty: "Aucune pièce dans cette collection pour le moment.",
+    emptyHint:
+      "La collection est en préparation. Explorez les autres collections ou revenez à l'accueil.",
+    pieces: "Pièces de la collection",
+    piecesIntro: "Chaque pièce est choisie pour prolonger l'esprit de la collection.",
+    other: "Autres collections",
+    otherIntro: "Poursuivez l'exploration parmi les autres collections.",
+    back: "Toutes les collections",
+    demoNote:
+      "Données et visuels de démonstration — ils seront remplacés par le catalogue officiel.",
+  },
+
+  productPage: {
+    eyebrow: "Pièce sélectionnée",
+    details: "Détails de la pièce",
+    materials: "Matières",
+    dimensions: "Dimensions",
+    care: "Entretien",
+    dimensionsPending:
+      "Les dimensions officielles seront ajoutées lors de la validation de la pièce.",
+    careNote:
+      "Nettoyage à la main avec un chiffon doux ; tenir la pièce à l'écart des sources de chaleur directes.",
+    request: "Commander via WhatsApp",
+    requestToast:
+      "Le numéro WhatsApp n'est pas encore configuré. Ajoutez-le dans src/data/site.js.",
+    contact: "Nous contacter",
+    related: "Vous aimerez aussi",
+    relatedIntro: "Des pièces de la même collection ou du même esprit.",
+    back: "Retour à la collection",
+    gallery: "Visuels de la pièce",
+    galleryProduct: "Visuel du produit",
+    galleryAmbiance: "Ambiance de la collection",
+    categoryLabel: "Collection",
+    demoNote:
+      "Visuel et données de démonstration — ils seront remplacés par le catalogue officiel.",
+  },
+
   about: {
     eyebrow: "À propos",
     title: "L'âme de la maison",
@@ -152,8 +200,13 @@ export default {
     submit: "Rechercher",
     status:
       "La recherche sera connectée au catalogue produits à la prochaine étape du projet. En attendant, parcourez les collections.",
-    hint: "La recherche de cette version est une démonstration ; elle sera reliée au catalogue officiel.",
+    hint: "Recherchez par nom ou par collection. Les résultats sont locaux et de démonstration.",
     collectionsLabel: "Parcourir par collection",
+    resultsLabel: "Résultats",
+    noResults: "Aucun résultat correspondant.",
+    noResultsHint: "Essayez un autre mot ou parcourez les collections ci-dessous.",
+    productLabel: "Produit",
+    categoryLabel: "Collection",
   },
 
   menu: {

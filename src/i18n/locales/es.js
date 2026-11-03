@@ -80,6 +80,54 @@ export default {
       "La ficha del producto se añadirá en la siguiente etapa, tras aprobar el catálogo oficial.",
   },
 
+  breadcrumbs: {
+    label: "Migas de pan",
+    home: "Inicio",
+    collections: "Colecciones",
+  },
+
+  categoryPage: {
+    eyebrow: "Colección",
+    count_zero: "{{count}} piezas",
+    count_one: "{{count}} pieza",
+    count_other: "{{count}} piezas",
+    empty: "Todavía no hay piezas en esta colección.",
+    emptyHint:
+      "La colección está en preparación. Explore otras colecciones o vuelva al inicio.",
+    pieces: "Piezas de la colección",
+    piecesIntro: "Cada pieza se elige para prolongar el espíritu de la colección.",
+    other: "Otras colecciones",
+    otherIntro: "Siga explorando el resto de la colección.",
+    back: "Todas las colecciones",
+    demoNote:
+      "Datos e imágenes de demostración: se sustituirán por el catálogo oficial.",
+  },
+
+  productPage: {
+    eyebrow: "Pieza seleccionada",
+    details: "Detalles de la pieza",
+    materials: "Materiales",
+    dimensions: "Dimensiones",
+    care: "Cuidados",
+    dimensionsPending:
+      "Las dimensiones oficiales se añadirán cuando se apruebe la pieza.",
+    careNote:
+      "Limpiar a mano con un paño suave y mantener la pieza lejos del calor directo.",
+    request: "Pedir por WhatsApp",
+    requestToast:
+      "El número de WhatsApp aún no está configurado. Añádalo en src/data/site.js.",
+    contact: "Contáctenos",
+    related: "También le puede gustar",
+    relatedIntro: "Piezas de la misma colección o de un espíritu cercano.",
+    back: "Volver a la colección",
+    gallery: "Imágenes de la pieza",
+    galleryProduct: "Imagen del producto",
+    galleryAmbiance: "Ambiente de la colección",
+    categoryLabel: "Colección",
+    demoNote:
+      "Imagen y datos de demostración: se sustituirán por el catálogo oficial.",
+  },
+
   about: {
     eyebrow: "Sobre nosotros",
     title: "El alma de la casa",
@@ -152,8 +200,13 @@ export default {
     submit: "Buscar",
     status:
       "La búsqueda se conectará al catálogo de productos en la siguiente etapa. Mientras tanto, explore las colecciones.",
-    hint: "La búsqueda de esta versión es una demostración; se conectará al catálogo oficial más adelante.",
+    hint: "Busque por nombre o colección. Los resultados son locales y de demostración.",
     collectionsLabel: "Explorar por colección",
+    resultsLabel: "Resultados",
+    noResults: "No hay resultados coincidentes.",
+    noResultsHint: "Pruebe otra palabra o explore las colecciones de abajo.",
+    productLabel: "Producto",
+    categoryLabel: "Colección",
   },
 
   menu: {

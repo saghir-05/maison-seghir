@@ -80,6 +80,53 @@ export default {
       "The product page will be added in the next milestone, once the official catalogue is approved.",
   },
 
+  breadcrumbs: {
+    label: "Breadcrumb",
+    home: "Home",
+    collections: "Collections",
+  },
+
+  categoryPage: {
+    eyebrow: "Collection",
+    count_zero: "{{count}} pieces",
+    count_one: "{{count}} piece",
+    count_other: "{{count}} pieces",
+    empty: "There are no pieces in this collection yet.",
+    emptyHint:
+      "The collection is being prepared. Explore other collections or return to the homepage.",
+    pieces: "Pieces in this collection",
+    piecesIntro: "Each piece is chosen to carry the collection's spirit.",
+    other: "Other collections",
+    otherIntro: "Keep exploring the rest of the collection.",
+    back: "All collections",
+    demoNote: "Demo data and imagery — they will be replaced by the official catalogue.",
+  },
+
+  productPage: {
+    eyebrow: "Selected piece",
+    details: "Piece details",
+    materials: "Materials",
+    dimensions: "Dimensions",
+    care: "Care",
+    dimensionsPending:
+      "Official dimensions will be added once the piece is approved.",
+    careNote:
+      "Clean by hand with a soft cloth and keep the piece away from direct heat.",
+    request: "Order via WhatsApp",
+    requestToast:
+      "The WhatsApp number is not configured yet. Add it in src/data/site.js.",
+    contact: "Contact us",
+    related: "You may also like",
+    relatedIntro: "Pieces from the same collection or a similar spirit.",
+    back: "Back to the collection",
+    gallery: "Piece imagery",
+    galleryProduct: "Product image",
+    galleryAmbiance: "Collection atmosphere",
+    categoryLabel: "Collection",
+    demoNote:
+      "Demo image and data — they will be replaced by the official catalogue.",
+  },
+
   about: {
     eyebrow: "About us",
     title: "The soul of the home",
@@ -152,8 +199,13 @@ export default {
     submit: "Search",
     status:
       "Search will connect to the product catalogue in the next milestone. In the meantime, browse the collections.",
-    hint: "Search in this version is a demo; it will be connected to the official catalogue later.",
+    hint: "Search by name or collection. Results are local and for demonstration.",
     collectionsLabel: "Browse by collection",
+    resultsLabel: "Results",
+    noResults: "No matching results.",
+    noResultsHint: "Try another word or browse the collections below.",
+    productLabel: "Product",
+    categoryLabel: "Collection",
   },
 
   menu: {

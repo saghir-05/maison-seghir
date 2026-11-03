@@ -1,10 +1,19 @@
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import DirectionalArrow from "../components/DirectionalArrow";
+import { usePageMeta } from "../hooks/usePageMeta";
+import { getBrandName } from "../data/site";
 
 export default function NotFoundPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { lang = "ar" } = useParams();
+  const language = i18n.resolvedLanguage || i18n.language;
+
+  usePageMeta({
+    title: `${t("notFound.title")} | ${getBrandName(language)}`,
+    description: t("notFound.text"),
+    robots: "noindex, follow",
+  });
 
   return (
     <section className="not-found section">

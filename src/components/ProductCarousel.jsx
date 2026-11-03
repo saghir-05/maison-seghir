@@ -1,19 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import DirectionalArrow from "./DirectionalArrow";
-import { getCategoryById } from "../data/categories";
-import { products, formatProductPrice } from "../data/products";
-import { useLocalized } from "../hooks/useLocalized";
-import { useToast } from "./ToastContext";
+import ProductCard from "./ProductCard";
+import { products } from "../data/products";
 import "./ProductCarousel.css";
 
 export default function ProductCarousel({ items = products }) {
-  const { t, i18n } = useTranslation();
-  const pick = useLocalized();
-  const language = i18n.resolvedLanguage || i18n.language;
+  const { t } = useTranslation();
   const track = useRef(null);
   const sectionRef = useRef(null);
-  const notify = useToast();
   const [loadAll, setLoadAll] = useState(false);
   const [edges, setEdges] = useState({ prev: false, next: true });
 
@@ -114,47 +109,9 @@ export default function ProductCarousel({ items = products }) {
           </div>
 
           <div className="products__track" ref={track}>
-            {items.map((product) => {
-              const name = pick(product.name);
-              const category = getCategoryById(product.categoryId);
-              const price = formatProductPrice(product, language);
-
-              return (
-                <article key={product.id} className="product-card">
-                  <div className="product-card__media">
-                    <img
-                      src={product.image}
-                      alt={pick(product.alt)}
-                      loading={loadAll ? "eager" : "lazy"}
-                      decoding="async"
-                    />
-                    <span className="product-card__overlay" aria-hidden="true" />
-                  </div>
-                  <div className="product-card__body">
-                    <div className="product-card__meta">
-                      <p className="product-card__category">
-                        {category ? pick(category.name) : ""}
-                      </p>
-                      {price ? (
-                        <p className="product-card__price">{price}</p>
-                      ) : (
-                        <span className="product-card__pill">{t("products.priceOnRequest")}</span>
-                      )}
-                    </div>
-                    <h3 className="product-card__name">{name}</h3>
-                    <button
-                      type="button"
-                      className="link-arrow product-card__cta"
-                      onClick={() => notify(t("products.toast"))}
-                      aria-label={t("products.discoverAria", { name })}
-                    >
-                      {t("products.discover")}
-                      <DirectionalArrow size={15} strokeWidth={1.7} aria-hidden="true" />
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
+            {items.map((product) => (
+              <ProductCard key={product.id} product={product} eager={loadAll} />
+            ))}
           </div>
         </div>
       </div>

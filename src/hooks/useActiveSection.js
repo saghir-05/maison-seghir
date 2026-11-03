@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 /** Highlights the navigation item matching the section in the viewport. */
-export function useActiveSection(ids) {
+export function useActiveSection(ids, routeKey = "") {
   const key = ids.join("|");
   const [active, setActive] = useState(ids[0] || "");
 
@@ -45,7 +45,7 @@ export function useActiveSection(ids) {
       window.removeEventListener("resize", onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [key]);
+  }, [key, routeKey]);
 
   return active;
 }

@@ -18,18 +18,21 @@ export default function Navbar() {
   const { lang = "ar" } = useParams();
   const { pathname } = useLocation();
   const scrolled = useScrolled(32);
-  const active = useActiveSection(sectionIds);
+  const active = useActiveSection(sectionIds, pathname);
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const isHome = pathname === `/${lang}`;
-  const activeId = isHome ? active : "";
+  const isCollection =
+    pathname.startsWith(`/${lang}/category/`) || pathname.startsWith(`/${lang}/product/`);
+  const solid = scrolled || !isHome;
+  const activeId = isHome ? active : isCollection ? "products" : "";
 
   return (
     <>
-      <header className={`navbar${scrolled ? " is-solid" : ""}`}>
+      <header className={`navbar${solid ? " is-solid" : ""}`}>
         <div className="navbar__inner container">
-          <Logo tone={scrolled ? "dark" : "light"} />
+          <Logo tone={solid ? "dark" : "light"} />
 
           <nav className="navbar__nav" aria-label={t("nav.mainLabel")}>
             <ul>

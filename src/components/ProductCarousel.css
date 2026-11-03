@@ -83,6 +83,7 @@
 
 .product-card__media {
   position: relative;
+  display: block;
   aspect-ratio: 3 / 3.75;
   overflow: hidden;
 }

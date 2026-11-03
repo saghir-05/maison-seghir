@@ -58,3 +58,8 @@ export function getSocialLink(key) {
   const value = siteConfig.contact[key];
   return value || null;
 }
+
+/** Brand name to use in document titles for the active interface language. */
+export function getBrandName(language = "ar") {
+  return language === "ar" ? siteConfig.brand.nameAr : siteConfig.brand.nameLatin;
+}

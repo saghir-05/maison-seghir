@@ -39,7 +39,7 @@ export const promotions = [
         en: "Explore the world of décor",
         es: "Descubrir el mundo de la decoración",
       },
-      href: "#categories",
+      href: "/category/decor",
     },
   },
   {
@@ -75,7 +75,7 @@ export const promotions = [
         en: "Discover tableware",
         es: "Descubrir la mesa",
       },
-      href: "#products",
+      href: "/category/tableware",
     },
   },
   {
@@ -111,7 +111,7 @@ export const promotions = [
         en: "Explore the collection",
         es: "Explorar la colección",
       },
-      href: "#products",
+      href: "/category/kitchen-tools",
     },
   },
 ];
