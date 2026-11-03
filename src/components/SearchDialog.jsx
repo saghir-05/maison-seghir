@@ -105,7 +105,7 @@ export default function SearchDialog({ open, onClose }) {
             onClick={close}
             aria-label={t("search.close")}
           >
-            <X size={19} strokeWidth={1.5} aria-hidden="true" />
+            <X size={21} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
 
@@ -119,7 +119,7 @@ export default function SearchDialog({ open, onClose }) {
           }}
         >
           <Search
-            size={21}
+            size={24}
             strokeWidth={1.4}
             aria-hidden="true"
             className="search-dialog__icon"
@@ -141,7 +141,7 @@ export default function SearchDialog({ open, onClose }) {
           />
           <button type="submit" className="search-dialog__submit">
             {t("search.submit")}
-            <DirectionalArrow size={15} strokeWidth={1.8} aria-hidden="true" />
+            <DirectionalArrow size={17} strokeWidth={1.8} aria-hidden="true" />
           </button>
         </form>
 
@@ -173,7 +173,7 @@ export default function SearchDialog({ open, onClose }) {
                       </span>
                       <DirectionalArrow
                         className="search-result__arrow"
-                        size={16}
+                        size={18}
                         strokeWidth={1.6}
                         aria-hidden="true"
                       />
@@ -203,7 +203,7 @@ export default function SearchDialog({ open, onClose }) {
                   onClick={close}
                 >
                   {pick(category.name)}
-                  <DirectionalArrow size={13} strokeWidth={1.7} aria-hidden="true" />
+                  <DirectionalArrow size={15} strokeWidth={1.7} aria-hidden="true" />
                 </Link>
               </li>
             ))}

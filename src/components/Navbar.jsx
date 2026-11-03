@@ -60,7 +60,7 @@ export default function Navbar() {
               aria-label={t("nav.search")}
               aria-haspopup="dialog"
             >
-              <Search size={19} strokeWidth={1.5} aria-hidden="true" />
+              <Search size={22} strokeWidth={1.5} aria-hidden="true" />
             </button>
 
             <button
@@ -71,7 +71,7 @@ export default function Navbar() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
             >
-              <Menu size={22} strokeWidth={1.5} aria-hidden="true" />
+              <Menu size={24} strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>
         </div>

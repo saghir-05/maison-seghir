@@ -64,9 +64,9 @@ html[dir="ltr"] .category-card__veil {
 .category-card__latin {
   display: inline-block;
   margin-block-end: 0.7rem;
-  font-size: 0.54rem;
+  font-size: 0.64rem;
   color: var(--beige);
-  opacity: 0.8;
+  opacity: 0.86;
 }
 
 .category-card__name {
@@ -79,7 +79,7 @@ html[dir="ltr"] .category-card__veil {
   align-items: center;
   gap: 0.45rem;
   flex: none;
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   color: var(--beige);
   transition: color 0.3s var(--ease);
 }

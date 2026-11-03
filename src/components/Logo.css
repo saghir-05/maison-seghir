@@ -1,7 +1,7 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.9rem;
   color: var(--ivory);
   line-height: 1;
   flex: none;
@@ -20,9 +20,9 @@
 
 .logo__name {
   font-family: var(--font-display);
-  font-size: 1.42rem;
+  font-size: clamp(1.5rem, 1.4rem + 0.35vw, 1.62rem);
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.19em;
   line-height: 1;
   text-transform: uppercase;
   padding-inline-start: 0.12em;
@@ -30,9 +30,9 @@
 
 .logo__sub {
   font-family: var(--font-latin);
-  font-size: 0.48rem;
+  font-size: 0.54rem;
   font-weight: 500;
-  letter-spacing: 0.52em;
+  letter-spacing: 0.46em;
   line-height: 1;
   text-transform: uppercase;
   color: var(--gold);
@@ -45,41 +45,41 @@
 
 .logo__rule {
   inline-size: 1px;
-  block-size: 26px;
+  block-size: 30px;
   background: currentColor;
-  opacity: 0.34;
+  opacity: 0.32;
 }
 
 .logo__ar {
   font-family: var(--font-ar);
-  font-size: 0.92rem;
+  font-size: 1rem;
   font-weight: 500;
-  opacity: 0.9;
+  opacity: 0.92;
   white-space: nowrap;
 }
 
 .logo__img {
   display: block;
-  block-size: clamp(32px, 3.2vw, 42px);
+  block-size: clamp(36px, 3.4vw, 46px);
   inline-size: auto;
 }
 
 @media (max-width: 480px) {
   .logo {
-    gap: 0.6rem;
+    gap: 0.65rem;
   }
 
   .logo__name {
-    font-size: 1.18rem;
+    font-size: 1.24rem;
   }
 
   .logo__sub {
-    font-size: 0.42rem;
-    letter-spacing: 0.42em;
+    font-size: 0.46rem;
+    letter-spacing: 0.4em;
   }
 
   .logo__rule {
-    block-size: 22px;
+    block-size: 24px;
   }
 
   .logo__ar {

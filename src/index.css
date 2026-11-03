@@ -31,13 +31,19 @@
   --container: 1280px;
   --gutter: clamp(20px, 4.4vw, 62px);
   --section-y: clamp(72px, 8.5vw, 132px);
-  --header-h: 88px;
+  --header-h: 104px;
 
   /* Motion */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   color-scheme: light;
+}
+
+@media (max-width: 1000px) {
+  :root {
+    --header-h: 88px;
+  }
 }
 
 /* --------------------------------------------------------------------------
