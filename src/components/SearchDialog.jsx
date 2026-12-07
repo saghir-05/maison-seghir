@@ -1,25 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Modal from "./Modal";
 import DirectionalArrow from "./DirectionalArrow";
-import { categories, getCategoryById } from "../data/categories";
-import { products } from "../data/products";
+import { fetchCategories, searchCatalog } from "../services/catalog";
 import { useLocalized } from "../hooks/useLocalized";
 import "./Dialogs.css";
-
-function normalize(value) {
-  return String(value ?? "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[\u064B-\u065F\u0670]/g, "")
-    .replace(/[أإآ]/g, "ا")
-    .replace(/ى/g, "ي")
-    .replace(/ة/g, "ه")
-    .toLocaleLowerCase()
-    .trim();
-}
 
 export default function SearchDialog({ open, onClose }) {
   const { t } = useTranslation();
@@ -27,63 +14,61 @@ export default function SearchDialog({ open, onClose }) {
   const pick = useLocalized();
   const [query, setQuery] = useState("");
   const [searched, setSearched] = useState(false);
+  const [results, setResults] = useState([]);
+  const [catalogCategories, setCatalogCategories] = useState([]);
   const inputRef = useRef(null);
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
   }, [open]);
 
+  useEffect(() => {
+    let active = true;
+    fetchCategories().then((items) => {
+      if (active) setCatalogCategories(items || []);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const close = () => {
     onClose();
     setSearched(false);
     setQuery("");
+    setResults([]);
   };
 
-  const results = useMemo(() => {
-    const needle = normalize(query);
-    if (!searched || !needle) return [];
+  const handleSearch = async (event) => {
+    event.preventDefault();
+    const trimmed = query.trim();
+    if (!trimmed) return;
 
-    const productResults = products
-      .filter((product) => {
-        const category = getCategoryById(product.categoryId);
-        return [
-          pick(product.name),
-          pick(product.description),
-          pick(product.materials),
-          category ? pick(category.name) : "",
-        ].some((value) => normalize(value).includes(needle));
-      })
-      .slice(0, 4)
-      .map((product) => {
-        const category = getCategoryById(product.categoryId);
-        return {
-          key: `product-${product.id}`,
-          kind: "product",
-          name: pick(product.name),
-          meta: category ? pick(category.name) : "",
-          image: product.image,
-          to: `/${lang}/product/${product.slug}`,
-        };
-      });
+    const found = await searchCatalog(trimmed);
+    const productResults = (found.products || []).slice(0, 4).map((product) => {
+      const categoryName = product.category ? pick(product.category.name) : "";
+      return {
+        key: `product-${product.id}`,
+        kind: "product",
+        name: pick(product.name),
+        meta: categoryName,
+        image: product.image,
+        to: `/${lang}/product/${product.slug}`,
+      };
+    });
 
-    const categoryResults = categories
-      .filter((category) =>
-        [pick(category.name), pick(category.description), pick(category.latin)].some((value) =>
-          normalize(value).includes(needle),
-        ),
-      )
-      .slice(0, 3)
-      .map((category) => ({
-        key: `category-${category.id}`,
-        kind: "category",
-        name: pick(category.name),
-        meta: pick(category.description),
-        image: category.image,
-        to: `/${lang}${category.href}`,
-      }));
+    const categoryResults = (found.categories || []).slice(0, 3).map((category) => ({
+      key: `category-${category.id}`,
+      kind: "category",
+      name: pick(category.name),
+      meta: pick(category.description),
+      image: category.image,
+      to: `/${lang}${category.href}`,
+    }));
 
-    return [...productResults, ...categoryResults];
-  }, [lang, pick, query, searched]);
+    setResults([...productResults, ...categoryResults]);
+    setSearched(true);
+  };
 
   return (
     <Modal
@@ -109,15 +94,7 @@ export default function SearchDialog({ open, onClose }) {
           </button>
         </div>
 
-        <form
-          className="search-dialog__form"
-          role="search"
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (!query.trim()) return;
-            setSearched(true);
-          }}
-        >
+        <form className="search-dialog__form" role="search" onSubmit={handleSearch}>
           <Search
             size={24}
             strokeWidth={1.4}
@@ -195,7 +172,7 @@ export default function SearchDialog({ open, onClose }) {
         <div className="search-dialog__collections">
           <p className="search-dialog__label">{t("search.collectionsLabel")}</p>
           <ul className="search-dialog__chips">
-            {categories.map((category) => (
+            {catalogCategories.map((category) => (
               <li key={category.id}>
                 <Link
                   className="search-dialog__chip"

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Breadcrumbs from "../components/Breadcrumbs";
@@ -5,8 +6,7 @@ import CategoryCard from "../components/CategoryCard";
 import DirectionalArrow from "../components/DirectionalArrow";
 import ProductCard from "../components/ProductCard";
 import { usePageMeta } from "../hooks/usePageMeta";
-import { categories, getCategoryBySlug } from "../data/categories";
-import { getProductsByCategory } from "../data/products";
+import { fetchCategories, fetchCategoryBySlug } from "../services/catalog";
 import { getBrandName } from "../data/site";
 import { useLocalized } from "../hooks/useLocalized";
 import { useRevealOnScroll } from "../hooks/useRevealOnScroll";
@@ -18,12 +18,39 @@ export default function CategoryPage() {
   const { t, i18n } = useTranslation();
   const pick = useLocalized();
   const language = i18n.resolvedLanguage || i18n.language;
-  const category = getCategoryBySlug(slug);
-  const categoryProducts = category ? getProductsByCategory(category.id) : [];
-  const otherCategories = categories.filter((item) => item.id !== category?.id).slice(0, 3);
+  const [category, setCategory] = useState(null);
+  const [otherCategories, setOtherCategories] = useState([]);
+  const [status, setStatus] = useState("loading");
   const brand = getBrandName(language);
 
   useRevealOnScroll();
+
+  useEffect(() => {
+    let active = true;
+
+    Promise.all([fetchCategoryBySlug(slug), fetchCategories()])
+      .then(([foundCategory, allCategories]) => {
+        if (!active) return;
+        setCategory(foundCategory);
+        setOtherCategories(
+          (allCategories || []).filter((item) => item.slug !== slug).slice(0, 3),
+        );
+        setStatus(foundCategory ? "ready" : "notfound");
+      })
+      .catch(() => {
+        if (!active) return;
+        setCategory(null);
+        setOtherCategories([]);
+        setStatus("notfound");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [slug]);
+
+  const categoryProducts = category?.products ?? [];
+
   usePageMeta(
     category
       ? {
@@ -34,11 +61,15 @@ export default function CategoryPage() {
       : {
           title: `${t("notFound.title")} | ${brand}`,
           description: t("notFound.text"),
-          robots: "noindex, follow",
+          robots: status === "notfound" ? "noindex, follow" : undefined,
         },
   );
 
-  if (!category) return <NotFoundPage />;
+  if (status === "loading") {
+    return <div className="collection-page collection-page--loading" aria-busy="true" />;
+  }
+
+  if (status === "notfound" || !category) return <NotFoundPage />;
 
   return (
     <article className="collection-page">
@@ -109,7 +140,7 @@ export default function CategoryPage() {
           ) : (
             <div className="collection-empty" data-reveal>
               <span className="collection-empty__mark" aria-hidden="true">
-                ◇
+                •
               </span>
               <h3>{t("categoryPage.empty")}</h3>
               <p>{t("categoryPage.emptyHint")}</p>

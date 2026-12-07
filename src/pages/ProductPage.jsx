@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Breadcrumbs from "../components/Breadcrumbs";
@@ -7,8 +7,7 @@ import ProductCard from "../components/ProductCard";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useToast } from "../components/ToastContext";
 import WhatsAppIcon from "../components/WhatsAppIcon";
-import { getCategoryById } from "../data/categories";
-import { getProductBySlug, getRelatedProducts } from "../data/products";
+import { fetchCategoryBySlug, fetchProductBySlug } from "../services/catalog";
 import { getBrandName, getWhatsAppLink } from "../data/site";
 import { useLocalized } from "../hooks/useLocalized";
 import { useRevealOnScroll } from "../hooks/useRevealOnScroll";
@@ -21,12 +20,56 @@ export default function ProductPage() {
   const pick = useLocalized();
   const notify = useToast();
   const language = i18n.resolvedLanguage || i18n.language;
-  const product = getProductBySlug(slug);
-  const category = product ? getCategoryById(product.categoryId) : null;
-  const related = getRelatedProducts(product, 3);
+  const [product, setProduct] = useState(null);
+  const [category, setCategory] = useState(null);
+  const [related, setRelated] = useState([]);
+  const [status, setStatus] = useState("loading");
+  const [gallerySelection, setGallerySelection] = useState({ slug, index: 0 });
   const whatsapp = getWhatsAppLink(language);
   const brand = getBrandName(language);
-  const [gallerySelection, setGallerySelection] = useState({ slug, index: 0 });
+
+  useRevealOnScroll();
+
+  useEffect(() => {
+    let active = true;
+
+    fetchProductBySlug(slug)
+      .then(async (foundProduct) => {
+        if (!active) return;
+        if (!foundProduct) {
+          setProduct(null);
+          setCategory(null);
+          setRelated([]);
+          setStatus("notfound");
+          return;
+        }
+
+        const categorySlug = foundProduct.category?.slug || foundProduct.categoryId;
+        const foundCategory = categorySlug ? await fetchCategoryBySlug(categorySlug) : null;
+        if (!active) return;
+
+        const categoryProducts = foundCategory?.products ?? [];
+        const relatedItems = categoryProducts
+          .filter((item) => item.slug !== foundProduct.slug)
+          .slice(0, 3);
+
+        setProduct(foundProduct);
+        setCategory(foundCategory || foundProduct.category || null);
+        setRelated(relatedItems);
+        setStatus("ready");
+      })
+      .catch(() => {
+        if (!active) return;
+        setProduct(null);
+        setCategory(null);
+        setRelated([]);
+        setStatus("notfound");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [slug]);
 
   const gallery = product
     ? [
@@ -49,8 +92,6 @@ export default function ProductPage() {
   const activeImage = gallerySelection.slug === slug ? gallerySelection.index : 0;
   const currentImage = gallery[activeImage] ?? gallery[0];
 
-  useRevealOnScroll();
-
   usePageMeta(
     product
       ? {
@@ -62,11 +103,15 @@ export default function ProductPage() {
       : {
           title: `${t("notFound.title")} | ${brand}`,
           description: t("notFound.text"),
-          robots: "noindex, follow",
+          robots: status === "notfound" ? "noindex, follow" : undefined,
         },
   );
 
-  if (!product || !currentImage) return <NotFoundPage />;
+  if (status === "loading") {
+    return <div className="product-detail product-detail--loading" aria-busy="true" />;
+  }
+
+  if (status === "notfound" || !product || !currentImage) return <NotFoundPage />;
 
   const backHref = category ? `/${lang}/category/${category.slug}` : `/${lang}#categories`;
 
