@@ -28,10 +28,11 @@ export default function ProductPage() {
   const whatsapp = getWhatsAppLink(language);
   const brand = getBrandName(language);
 
-  useRevealOnScroll();
+  useRevealOnScroll(status);
 
   useEffect(() => {
     let active = true;
+    setStatus("loading");
 
     fetchProductBySlug(slug)
       .then(async (foundProduct) => {
@@ -108,7 +109,11 @@ export default function ProductPage() {
   );
 
   if (status === "loading") {
-    return <div className="product-detail product-detail--loading" aria-busy="true" />;
+    return (
+      <div className="product-detail product-detail--loading" aria-busy="true">
+        <div className="container page-loading"><span className="page-loading__dot" aria-hidden="true" /></div>
+      </div>
+    );
   }
 
   if (status === "notfound" || !product || !currentImage) return <NotFoundPage />;

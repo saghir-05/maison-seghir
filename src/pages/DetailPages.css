@@ -441,3 +441,31 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Loading state */
+.collection-page--loading,
+.product-detail--loading {
+  min-block-size: 60vh;
+  display: grid;
+  place-items: center;
+}
+
+.page-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-block: 48px;
+}
+
+.page-loading__dot {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid rgba(181, 139, 53, 0.2);
+  border-top-color: #b58b35;
+  animation: ms-spin 0.9s linear infinite;
+}
+
+@keyframes ms-spin {
+  to { transform: rotate(360deg); }
+}

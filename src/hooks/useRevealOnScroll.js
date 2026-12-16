@@ -4,9 +4,11 @@ import { useEffect } from "react";
  * Reveals every [data-reveal] element once it enters the viewport.
  * A single observer keeps the interaction cheap and avoids layout wrappers.
  */
-export function useRevealOnScroll() {
+export function useRevealOnScroll(dep) {
   useEffect(() => {
-    const elements = Array.from(document.querySelectorAll("[data-reveal]"));
+    const elements = Array.from(document.querySelectorAll("[data-reveal]")).filter(
+      (el) => !el.classList.contains("is-in"),
+    );
     if (!elements.length) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -28,5 +30,5 @@ export function useRevealOnScroll() {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [dep]);
 }

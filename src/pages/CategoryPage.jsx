@@ -23,10 +23,11 @@ export default function CategoryPage() {
   const [status, setStatus] = useState("loading");
   const brand = getBrandName(language);
 
-  useRevealOnScroll();
+  useRevealOnScroll(status);
 
   useEffect(() => {
     let active = true;
+    setStatus("loading");
 
     Promise.all([fetchCategoryBySlug(slug), fetchCategories()])
       .then(([foundCategory, allCategories]) => {
@@ -66,7 +67,11 @@ export default function CategoryPage() {
   );
 
   if (status === "loading") {
-    return <div className="collection-page collection-page--loading" aria-busy="true" />;
+    return (
+      <div className="collection-page collection-page--loading" aria-busy="true">
+        <div className="container page-loading"><span className="page-loading__dot" aria-hidden="true" /></div>
+      </div>
+    );
   }
 
   if (status === "notfound" || !category) return <NotFoundPage />;
