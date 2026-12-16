@@ -1,4 +1,4 @@
-﻿# Maison Seghir — Multilingual Concept Storefront
+# Maison Seghir — Multilingual Concept Storefront
 
 A four-language storefront for **Maison Seghir** (ميزون صغير), a fictional Moroccan home, décor and tableware concept. It is an independent portfolio project (not a real store, not a client deliverable).
 
@@ -60,7 +60,23 @@ The project now includes:
 
 ---
 
-## 4. Run it locally
+## 4. Screenshots
+
+### Storefront (Arabic home)
+![Maison Seghir home](docs/screenshots/home-ar.png)
+
+### Category page (French)
+![Category page](docs/screenshots/category-fr.png)
+
+### Admin dashboard
+![Admin dashboard](docs/screenshots/admin-dashboard.png)
+
+### Admin products
+![Admin products](docs/screenshots/admin-products.png)
+
+---
+
+## 5. Run it locally
 
 ### Requirements
 - **Node.js 20.19+ or 22.12+**
@@ -102,7 +118,7 @@ Local demo credentials only.
 
 ---
 
-## 5. Useful commands
+## 6. Useful commands
 
 ### Frontend
 ```powershell
@@ -122,7 +138,7 @@ php artisan route:list --path=admin
 
 ---
 
-## 6. Project structure
+## 7. Project structure
 
 ```text
 <project-folder>
@@ -150,7 +166,7 @@ php artisan route:list --path=admin
 
 ---
 
-## 7. API endpoints
+## 8. API endpoints
 
 Base URL: `http://127.0.0.1:8000/api/v1`
 
@@ -165,7 +181,7 @@ The frontend tries the API first and falls back to local demo data if the API is
 
 ---
 
-## 8. Admin panel
+## 9. Admin panel
 
 The admin panel is a simple local CRUD interface:
 
@@ -181,7 +197,7 @@ Current limitation: images are managed by **image path** (no upload yet).
 
 ---
 
-## 9. How the i18n layer works
+## 10. How the i18n layer works
 
 - **UI strings** are in `src/i18n/locales/*.js` and read with `useTranslation()`.
 - **Catalogue content** uses `{ ar, fr, en, es }` objects.
@@ -191,7 +207,7 @@ Current limitation: images are managed by **image path** (no upload yet).
 
 ---
 
-## 10. Design & accessibility
+## 11. Design & accessibility
 
 - Palette: ivory / beige / gold / charcoal.
 - Arabic font: Cairo. Latin fonts: Playfair Display + Inter.
@@ -202,7 +218,7 @@ Current limitation: images are managed by **image path** (no upload yet).
 
 ---
 
-## 11. Notes / current limitations
+## 12. Notes / current limitations
 
 - No real business data (no real prices/stock/contact/social/history).
 - No image upload in Admin (image path only).
@@ -213,7 +229,7 @@ Current limitation: images are managed by **image path** (no upload yet).
 
 ---
 
-## 12. Next possible improvements
+## 13. Next possible improvements
 
 - Add image upload in Admin.
 - Add Admin role/permissions hardening.
