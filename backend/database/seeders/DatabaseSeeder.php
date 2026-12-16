@@ -17,9 +17,9 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(CatalogSeeder::class);
 
-        User::query()->firstOrCreate(
-            ['email' => 'test@example.com'],
-            ['name' => 'Test User', 'password' => 'password']
+        User::query()->updateOrCreate(
+            ['email' => 'admin@maisonseghir.local'],
+            ['name' => 'Maison Seghir Admin', 'password' => 'password', 'is_admin' => true]
         );
     }
 }
