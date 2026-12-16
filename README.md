@@ -62,8 +62,8 @@ The project now includes:
 
 ## 4. Screenshots
 
-### Storefront (Arabic home)
-![Maison Seghir home](docs/screenshots/home-ar.png)
+### Storefront (French home)
+![Maison Seghir home](docs/screenshots/home-fr.png)
 
 ### Category page (French)
 ![Category page](docs/screenshots/category-fr.png)
