@@ -62,23 +62,57 @@ The project now includes:
 
 ## 4. Screenshots
 
-### Storefront (French home)
-![Maison Seghir home](docs/screenshots/home-fr.png)
+### Storefront
 
-### Category page (Décor)
+#### Home
+![Home](docs/screenshots/home-fr.png)
+
+#### Category — Décor
 ![Category décor](docs/screenshots/category-fr.png)
 
-### Category page (Art de la table)
+#### Category — Art de la table
 ![Category tableware](docs/screenshots/category-tableware-fr.png)
 
-### Admin dashboard
+#### Category — Ustensiles de cuisine
+![Category kitchen tools](docs/screenshots/category-kitchen-tools-fr.png)
+
+#### Category — Électroménagers
+![Category appliances](docs/screenshots/category-appliances-fr.png)
+
+#### Category — Rangement
+![Category storage](docs/screenshots/category-storage-fr.png)
+
+#### Category — Essentiels du quotidien
+![Category essentials](docs/screenshots/category-essentials-fr.png)
+
+#### Product — Vase
+![Product vase](docs/screenshots/product-vase-fr.png)
+
+#### Product — Ceramic set
+![Product ceramic set](docs/screenshots/product-ceramic-set-fr.png)
+
+#### 404 page
+![404 page](docs/screenshots/not-found-fr.png)
+
+### Admin
+
+#### Login
+![Admin login](docs/screenshots/admin-login.png)
+
+#### Dashboard
 ![Admin dashboard](docs/screenshots/admin-dashboard.png)
 
-### Admin categories
+#### Categories list
 ![Admin categories](docs/screenshots/admin-categories.png)
 
-### Admin products
+#### Category form
+![Admin category form](docs/screenshots/admin-category-form.png)
+
+#### Products list
 ![Admin products](docs/screenshots/admin-products.png)
+
+#### Product form
+![Admin product form](docs/screenshots/admin-product-form.png)
 
 ---
 
