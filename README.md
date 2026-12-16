@@ -65,11 +65,17 @@ The project now includes:
 ### Storefront (French home)
 ![Maison Seghir home](docs/screenshots/home-fr.png)
 
-### Category page (French)
-![Category page](docs/screenshots/category-fr.png)
+### Category page (Décor)
+![Category décor](docs/screenshots/category-fr.png)
+
+### Category page (Art de la table)
+![Category tableware](docs/screenshots/category-tableware-fr.png)
 
 ### Admin dashboard
 ![Admin dashboard](docs/screenshots/admin-dashboard.png)
+
+### Admin categories
+![Admin categories](docs/screenshots/admin-categories.png)
 
 ### Admin products
 ![Admin products](docs/screenshots/admin-products.png)
