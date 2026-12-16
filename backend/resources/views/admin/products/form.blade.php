@@ -3,7 +3,14 @@
 @section('title', $product->exists ? 'Edit Product' : 'New Product')
 
 @section('content')
-    <h1>{{ $product->exists ? 'Edit Product' : 'New Product' }}</h1>
+    <div class="page-hero" style="background-image: linear-gradient(120deg, rgba(41,39,34,.74), rgba(41,39,34,.34)), url('{{ asset('images/hero-poster.webp') }}');">
+        <div>
+            <p class="page-hero__eyebrow">Maison Seghir</p>
+            <h1 class="page-hero__title">{{ $product->exists ? 'Edit Product' : 'New Product' }}</h1>
+            <p class="page-hero__text">Fill in the product details in all languages.</p>
+        </div>
+        <a class="btn btn--ghost" href="{{ route('admin.products.index') }}">Back to list</a>
+    </div>
 
     <div class="card">
         <form method="POST" action="{{ $product->exists ? route('admin.products.update', $product) : route('admin.products.store') }}">
@@ -47,7 +54,7 @@
             </div>
 
             @foreach(['name' => 'Name', 'description' => 'Description', 'materials' => 'Materials', 'alt' => 'Alt text'] as $field => $label)
-                <h2 style="margin-top:18px;font-size:20px;">{{ $label }}</h2>
+                <h2>{{ $label }}</h2>
                 <div class="cols">
                     @foreach(['ar' => 'Arabic', 'fr' => 'French', 'en' => 'English', 'es' => 'Spanish'] as $locale => $localeLabel)
                         <div class="field">

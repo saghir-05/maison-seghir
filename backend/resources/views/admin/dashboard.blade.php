@@ -3,7 +3,12 @@
 @section('title', 'Dashboard')
 
 @section('content')
-    <h1>Dashboard</h1>
+    <div class="dashboard-hero" style="background-image: linear-gradient(120deg, rgba(41,39,34,.72), rgba(41,39,34,.35)), url('{{ asset('images/hero-poster.webp') }}');">
+        <p class="dashboard-hero__eyebrow">Maison Seghir</p>
+        <h1 class="dashboard-hero__title">Dashboard</h1>
+        <p class="dashboard-hero__text">Manage your categories and products from one place.</p>
+    </div>
+
     <div class="grid stats">
         <div class="card stat"><span class="muted">Categories</span><strong>{{ $categoriesCount }}</strong></div>
         <div class="card stat"><span class="muted">Products</span><strong>{{ $productsCount }}</strong></div>

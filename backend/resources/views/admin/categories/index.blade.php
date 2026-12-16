@@ -3,8 +3,12 @@
 @section('title', 'Categories')
 
 @section('content')
-    <div class="row" style="justify-content:space-between; margin-bottom:16px;">
-        <h1>Categories</h1>
+    <div class="page-hero" style="background-image: linear-gradient(120deg, rgba(41,39,34,.74), rgba(41,39,34,.34)), url('{{ asset('images/hero-poster.webp') }}');">
+        <div>
+            <p class="page-hero__eyebrow">Maison Seghir</p>
+            <h1 class="page-hero__title">Categories</h1>
+            <p class="page-hero__text">Manage the collection categories shown on the website.</p>
+        </div>
         <a class="btn" href="{{ route('admin.categories.create') }}">New category</a>
     </div>
 

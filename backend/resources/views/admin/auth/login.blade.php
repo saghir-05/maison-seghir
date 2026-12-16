@@ -4,21 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin Login - Maison Seghir</title>
-    <style>
-        :root { --bg:#f6f3ee; --card:#fff; --ink:#2b2622; --muted:#6f675f; --line:#ddd4c8; --gold:#8a6a3d; }
-        * { box-sizing:border-box; } body { margin:0; font-family:Georgia,"Times New Roman",serif; background:var(--bg); color:var(--ink); }
-        .wrap { min-height:100vh; display:grid; place-items:center; padding:24px; }
-        .card { width:min(420px,100%); background:var(--card); border:1px solid var(--line); border-radius:12px; padding:28px; }
-        h1 { margin:0 0 6px; font-size:32px; } p { color:var(--muted); margin:0 0 20px; }
-        label { display:block; margin-bottom:6px; font-size:14px; color:var(--muted); }
-        input { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; margin-bottom:14px; }
-        button { width:100%; padding:12px 14px; border-radius:8px; border:1px solid var(--gold); background:var(--gold); color:#fff; font:inherit; cursor:pointer; }
-        .errors { padding:12px 14px; border-radius:8px; background:#fbefef; border:1px solid #e7caca; margin-bottom:16px; }
-    </style>
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
 <body>
-<div class="wrap">
-    <div class="card">
+<div class="login-wrap">
+    <div class="login-card">
         <h1>Maison Seghir</h1>
         <p>Admin login</p>
 
